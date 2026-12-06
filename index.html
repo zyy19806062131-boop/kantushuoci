@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="看图说词">
+<meta name="theme-color" content="#ffc53d">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="color-scheme" content="light">
+<title>看图说词</title>
+<meta name="description" content="按关卡看图说英文单词的小游戏，9 关 114 词，一直在更新。">
+<link rel="image_src" href="https://zyy19806062131-boop.github.io/kantushuoci/assets/share.png">
+<meta property="og:site_name" content="看图说词">
+<meta property="og:type" content="website">
+<meta property="og:title" content="看图说词">
+<meta property="og:description" content="按关卡看图说英文单词的小游戏，9 关 114 词，一直在更新。">
+<meta property="og:url" content="https://zyy19806062131-boop.github.io/kantushuoci/">
+<meta property="og:image" content="https://zyy19806062131-boop.github.io/kantushuoci/assets/share.png">
+<meta property="og:image:width" content="480">
+<meta property="og:image:height" content="480">
+<meta itemprop="name" content="看图说词">
+<meta itemprop="image" content="https://zyy19806062131-boop.github.io/kantushuoci/assets/share.png">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap">
+<style>
+  :root{
+    --sand1:#fdfdfc; --sand2:#f9f9f8; --sand3:#f1f0ef; --sand4:#e9e8e6; --sand5:#e2e1de;
+    --sand6:#dad9d6; --sand7:#cfceca; --sand11:#63635e; --sand12:#21201c;
+    --amber2:#fefbe9; --amber3:#fff7c2; --amber4:#ffee9c; --amber6:#f3d673; --amber8:#e2a336; --amber9:#ffc53d; --amber12:#4f3422;
+    --blue9:#0090ff; --green9:#30a46c; --red9:#e5484d; --violet9:#8e4ec6; --pink9:#d6409f;
+    --red3:#feebec; --red11:#ce2c31; --green3:#e6f6eb; --violet3:#f4f2ff;
+  }
+  @font-face{
+    font-family:'GBai';
+    src:url('assets/font/gbai.woff2?v=2') format('woff2');
+    font-display:swap;
+  }
+  @font-face{
+    font-family:'Hanchan';
+    src:url('assets/font/hanchan.woff2?v=2') format('woff2');
+    font-display:swap;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0; color:var(--sand12); overflow:hidden; font-size:16px;
+    font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;
+    background-color:var(--amber2);
+    background-image:linear-gradient(var(--amber4) 1px, transparent 1px), linear-gradient(90deg, var(--amber4) 1px, transparent 1px);
+    background-size:26px 26px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .s13{font-size:13px;}
+  .s16{font-size:16px;}
+  .s34{font-size:34px;}
+  .s60{font-size:60px;}
+  .app{position:fixed; inset:0; max-width:560px; margin:0 auto;}
+
+  .screen{
+    position:absolute; inset:0; display:none; flex-direction:column;
+    padding:max(16px, env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));
+  }
+  .screen.on{display:flex;}
+
+  /* ---------- 首页 ---------- */
+  .hero{background:#ffffff; color:var(--sand12); border-radius:24px; padding:16px; border:0.5px solid var(--sand5); flex:0 0 auto;}
+  .hrow{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .hi{font-weight:400; letter-spacing:.02em; font-family:'Hanchan',-apple-system,'PingFang SC',sans-serif; display:flex; align-items:baseline; gap:4px;}
+  .hi b{font-weight:400; max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .who{border:0; background:transparent; padding:2px 4px; color:var(--sand11); font-size:13px; font-family:inherit; letter-spacing:.02em;}
+  .dt{margin-top:3px; color:var(--sand11); letter-spacing:.04em;}
+  .ava{width:44px; height:44px; border-radius:999px; overflow:hidden; flex:0 0 auto; background:var(--amber3);}
+  .ava img{width:100%; height:100%; object-fit:cover; display:block;}
+  .h1{margin:10px 0 0; font-size:60px; line-height:1; letter-spacing:.01em; font-weight:400; font-family:'Hanchan',-apple-system,'PingFang SC',sans-serif; color:var(--sand12); white-space:nowrap;}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px;}
+  .stat{
+    display:flex; flex-direction:column; align-items:center; gap:2px;
+    background:var(--sand3); border-radius:22px; padding:12px 6px 14px;
+  }
+  .stat.dash{background:transparent; border:0.5px dashed var(--sand7);}
+  .sic{width:34px; height:34px; border-radius:999px; display:flex; align-items:center; justify-content:center; margin-bottom:4px;}
+  .sic svg{width:17px; height:17px; display:block;}
+  .k1{background:var(--amber3); color:var(--amber12);}
+  .k2{background:var(--green3); color:var(--green9);}
+  .k3{background:var(--violet3); color:var(--violet9);}
+  .stat b{font-weight:400; line-height:1.1; font-family:'Hanchan',-apple-system,'PingFang SC',sans-serif; color:var(--sand12);}
+  .stat span{color:var(--sand11); letter-spacing:.06em;}
+
+  .map{flex:1; min-height:0; overflow-y:auto; display:grid; grid-template-columns:1fr 1fr; gap:24px 14px; padding:20px 0 6px;}
+
+  .lv{position:relative; display:block; padding:0; border:0; background:none; cursor:pointer; font-family:inherit; text-align:left; color:var(--sand12);}
+  .folder{position:relative; height:190px; transition:transform 250ms ease-out;}
+  .lv:active .folder{transform:scale(.97);}
+
+  .papers{position:absolute; left:0; right:0; top:0; height:110px; z-index:2; display:flex; align-items:flex-end; justify-content:center;}
+  .papers i{display:block; flex:0 0 auto; margin-left:-37px; background:var(--sand1); border:0.5px solid var(--sand6); border-radius:4px; overflow:hidden; box-shadow:0 2px 5px var(--sand7); transform-origin:50% 100%;}
+  .papers i:first-child{margin-left:0;}
+  .papers i img{width:100%; height:100%; object-fit:cover; display:block;}
+  .papers .p0{width:58px; height:58px; transform:rotate(-7deg) translateY(-2px); z-index:1;}
+  .papers .p1{width:82px; height:82px; transform:rotate(3deg) translateY(2px); z-index:2;}
+  .papers .p2{width:72px; height:72px; transform:rotate(-3deg) translateY(0px); z-index:3;}
+  .papers .p3{width:64px; height:64px; transform:rotate(9deg) translateY(4px); z-index:4;}
+
+  .back{position:absolute; z-index:0; left:0; right:0; top:75px; bottom:0; background:var(--c, var(--sand3)); border-radius:14px; filter:brightness(.94);}
+  .tab{display:none;}
+
+  .front{
+    position:absolute; left:0; right:0; bottom:0; top:90px; z-index:4; background:var(--c, var(--sand3)); color:var(--fg, var(--sand12));
+    border-radius:14px; padding:12px;
+  }
+  .front .nm{display:block; font-weight:400; letter-spacing:.03em; font-family:'Hanchan',-apple-system,'PingFang SC',sans-serif;}
+  .front .mt{display:block; margin-top:2px; font-size:13px; opacity:.62;}
+  .front .stars{position:absolute; top:13px; right:12px; display:flex; gap:2px;}
+  .front .stars svg{width:12px; height:12px; display:block;}
+  .front .stars .on{color:currentColor; opacity:1;}
+  .front .stars .off{color:currentColor; opacity:.28;}
+  .front .badge{
+    position:absolute; right:9px; bottom:9px; width:30px; height:30px; border-radius:999px;
+    background:var(--sand1); padding:2px; overflow:hidden; display:block;
+  }
+  .front .badge img{width:100%; height:100%; object-fit:cover; display:block; border-radius:999px;}
+
+  .c1{--c:#f3d673; --fg:#21201c;}
+  .c2{--c:#8eceaa; --fg:#21201c;}
+  .c3{--c:#3e63dd; --fg:#ffffff;}
+  .c4{--c:#efbfdd; --fg:#21201c;}
+  .c5{--c:#c2b5f5; --fg:#21201c;}
+  .c6{--c:#ec9455; --fg:#21201c;}
+  .c7{--c:#ec8e7b; --fg:#21201c;}
+  .c8{--c:#a9d6f0; --fg:#21201c;}
+  .c9{--c:var(--violet9); --fg:#ffffff;}
+  .c10{--c:#d3e7a6; --fg:#21201c;}
+  .c11{--c:#ffd19a; --fg:#21201c;}
+  .c12{--c:#bee7f5; --fg:#21201c;}
+  .c13{--c:#c9e8ca; --fg:#21201c;}
+  .c14{--c:#f6cee7; --fg:#21201c;}
+  .c15{--c:#ffc182; --fg:#21201c;}
+  .c16{--c:#dadcff; --fg:#21201c;}
+  .c17{--c:#b8eae0; --fg:#21201c;}
+
+  .lv.lock{cursor:default;}
+  .lv.lock:active .folder{transform:none;}
+  .lv.lock .folder{filter:grayscale(.85);}
+  .lv.lock .papers{opacity:.55;}
+  .lv.lock .front{background:var(--sand4); color:var(--sand11);}
+  .lv.lock .front .stars{display:none;}
+  .lv.lock .lockmark{position:absolute; z-index:5; right:12px; top:75px; width:20px; height:20px; color:var(--sand11);}
+  .lv.lock .lockmark svg{width:100%; height:100%; display:block;}
+
+  /* ---------- 关卡封面 ---------- */
+  .cvr{position:relative; flex:0 0 auto; width:100%; aspect-ratio:3/4; margin:0 auto; border-radius:24px; overflow:hidden; background:var(--sand3);}
+  .cvr .ct{
+    display:none; position:absolute; inset:0;
+    font-family:'GBai','Hanchan',-apple-system,'PingFang SC',sans-serif;
+    font-size:60px; font-weight:400; line-height:1;
+    color:#ffffff; white-space:nowrap;
+    filter:drop-shadow(0 3px 5px var(--sand11));
+  }
+  .cvr .ct i{position:absolute; display:block; font-style:normal;}
+  #intro{justify-content:space-between;}
+  .introCtl{margin-top:0;}
+  .introFoot{flex:0 0 auto;}
+  .autoRow{display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 12px; color:var(--sand11);}
+  .sw{width:46px; height:28px; border-radius:999px; border:0.5px solid var(--sand6); background:var(--sand4); position:relative; padding:0; cursor:pointer; flex:0 0 auto; transition:background-color 250ms ease-out;}
+  .sw i{position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:999px; background:#ffffff; box-shadow:0 1px 2px var(--sand7); display:block; transition:transform 250ms ease-out;}
+  .sw[aria-checked="true"]{background:var(--amber6); border-color:var(--amber8);}
+  .sw[aria-checked="true"] i{transform:translateX(18px);}
+  .cvr img{width:100%; height:100%; object-fit:cover; display:block;}
+
+  /* ---------- 顶栏 ---------- */
+  .top{display:flex; align-items:center; gap:12px; flex:0 0 auto;}
+  .rnd{
+    width:44px; height:44px; border-radius:999px; border:0.5px solid var(--sand6); background:#ffffff;
+    color:var(--sand12); display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer; flex:0 0 auto;
+    transition:background-color 250ms ease-out;
+  }
+  .rnd:active{background:var(--sand4);}
+  .rnd svg{width:20px; height:20px; display:block;}
+  .top .ttl{flex:1; min-width:0; text-align:center;}
+  .top .ttl b{display:block; font-weight:700; letter-spacing:.02em;}
+  .top .ttl span{display:block; color:var(--sand11); margin-top:1px;}
+
+  .track{height:10px; border-radius:999px; background:var(--sand4); margin:14px 0 0; overflow:hidden; flex:0 0 auto;}
+  .track i{display:block; height:100%; width:0; background:var(--sand12); border-radius:999px; transition:width 250ms ease-out;}
+
+  /* ---------- 卡片 ---------- */
+  .stage{flex:1; min-height:0; display:flex; padding:12px 0 12px;}
+  .card{width:100%; background:#ffffff; border-radius:24px; border:0.5px solid var(--sand5); padding:12px; display:flex; flex-direction:column; overflow:hidden;}
+  .pic{flex:1 1 auto; min-height:0; border-radius:24px; overflow:hidden; background:var(--sand3);}
+  .pic img{width:100%; height:100%; object-fit:cover; display:block;}
+
+  .q{padding:12px 2px 0; flex:0 0 auto;}
+  .q .en{font-weight:700; letter-spacing:-.03em; line-height:1.05;}
+  .q .zh{margin-top:4px; color:var(--sand11); letter-spacing:.06em;}
+
+  .rv{position:relative; height:126px; flex:0 0 auto; margin-top:4px;}
+  .cnt{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; transition:opacity 250ms ease-out;}
+  .cnt .num{
+    width:72px; height:72px; border-radius:999px; background:var(--sand12); color:#ffffff;
+    font-size:60px; line-height:72px; text-align:center; font-weight:700; letter-spacing:-.05em;
+  }
+  .cnt .tip{color:var(--sand11); letter-spacing:.16em;}
+  .cnt.hide{opacity:0;}
+  .ans{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity 250ms ease-out;
+  }
+  .ans.show{opacity:1; pointer-events:auto;}
+  .ans .syl{color:var(--sand11); letter-spacing:.08em;}
+  .ans .w{font-weight:700; letter-spacing:-.03em; line-height:1.1; margin-top:2px;}
+  .ans .sn{margin-top:4px; letter-spacing:.01em;}
+  .ans .z{color:var(--sand11); letter-spacing:.08em; margin-top:2px;}
+
+  .ctl{display:flex; align-items:center; justify-content:center; gap:10px; flex:0 0 auto;}
+  .main{
+    flex:1; height:56px; border-radius:999px; border:0; background:var(--amber9); color:var(--sand12);
+    font-family:inherit; font-size:16px; font-weight:700; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    box-shadow:0 5px 0 var(--amber8);
+    transition:transform 250ms ease-out;
+  }
+  .main:active{transform:translateY(3px); box-shadow:0 2px 0 var(--amber8);}
+  .main svg{width:20px; height:20px;}
+  .ghost{
+    height:56px; padding:0 20px; border-radius:999px; border:0.5px solid var(--sand6); background:#ffffff;
+    color:var(--sand12); font-family:inherit; font-size:16px; font-weight:600; cursor:pointer; white-space:nowrap;
+    transition:background-color 250ms ease-out;
+  }
+  .ghost:active{background:var(--sand4);}
+  .ghost.mini{height:34px; padding:0 14px; font-size:13px; font-weight:600;}
+
+  /* ---------- 结算 ---------- */
+  .mask{position:absolute; inset:0; background:var(--sand12); opacity:0; pointer-events:none; transition:opacity 250ms ease-out; z-index:40;}
+  .mask.on{opacity:.42; pointer-events:auto;}
+  .done{position:absolute; inset:0; z-index:60; display:none; align-items:center; justify-content:center; padding:24px;}
+  .done.on{display:flex;}
+  .done .box{width:100%; max-width:300px; background:#ffffff; border-radius:24px; padding:24px 20px 20px; text-align:center;}
+  .done .stars{display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:12px;}
+  .done .stars svg{width:34px; height:34px; display:block;}
+  .done .stars .on{color:var(--amber9);}
+  .done .stars .off{color:var(--sand5);}
+  .done .cap{color:var(--sand11); letter-spacing:.08em;}
+  .done .num{font-weight:700; letter-spacing:-.04em; line-height:1.05;}
+  .done .lb{color:var(--sand11); margin-top:6px; letter-spacing:.04em;}
+  .done .btns{display:flex; gap:10px; margin-top:22px;}
+  .done .btns .main{height:52px; box-shadow:none;}
+  .done .btns .ghost{height:52px; flex:1; padding:0;}
+
+  /* ---------- 设置 ---------- */
+  .sheet{
+    position:absolute; left:0; right:0; bottom:0; z-index:50; background:#ffffff; border-radius:24px 24px 0 0;
+    border-top:0.5px solid var(--sand6); padding:22px 22px calc(22px + env(safe-area-inset-bottom));
+    transform:translateY(102%); transition:transform 250ms ease-out;
+  }
+  .sheet.on{transform:none;}
+  .sheet h3{margin:0 0 6px; font-weight:400; letter-spacing:.03em; font-family:'Hanchan',-apple-system,'PingFang SC',sans-serif;}
+  .row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:0.5px solid var(--sand5);}
+  .row:last-of-type{border-bottom:0;}
+  .seg{display:flex; gap:4px; padding:3px; background:var(--sand3); border-radius:999px;}
+  .seg button{
+    border:0; background:transparent; font-family:inherit; font-size:13px; font-weight:600; color:var(--sand11);
+    padding:7px 13px; border-radius:999px; cursor:pointer; transition:background-color 250ms ease-out, color 250ms ease-out;
+  }
+  .seg button[aria-pressed="true"]{background:var(--sand12); color:#ffffff;}
+  .sheet .main{margin-top:18px; width:100%; flex:none;}
+
+  /* ---------- 主屏幕说明 ---------- */
+  .hint{position:absolute; inset:0; z-index:70; display:none; align-items:center; justify-content:center; padding:22px;}
+  .hint.on{display:flex;}
+  .hint .veil{position:absolute; inset:0; background:var(--sand12); opacity:0.42;}
+  .hint .box{
+    position:relative; width:100%; max-width:302px; background:#ffffff; border-radius:24px;
+    padding:22px 20px 20px; border:0.5px solid var(--sand5);
+  }
+  .hint h4{margin:0; font-weight:400; letter-spacing:.03em; font-family:'Hanchan',-apple-system,'PingFang SC',sans-serif;}
+  .hint p{margin:9px 0 0; color:var(--sand11); line-height:1.65;}
+  .hint .step{display:flex; gap:9px; margin-top:10px; color:var(--sand11); line-height:1.65;}
+  .hint .step b{
+    flex:0 0 auto; width:22px; height:22px; border-radius:999px; background:var(--sand3);
+    color:var(--sand12); display:flex; align-items:center; justify-content:center; font-weight:700;
+  }
+  .hint .note{margin-top:12px; color:var(--sand11);}
+  .hint .in{
+    width:100%; margin-top:14px; height:46px; padding:0 14px; outline:none;
+    border:0.5px solid var(--sand6); border-radius:14px; background:var(--sand2);
+    font-family:inherit; font-size:16px; color:var(--sand12); letter-spacing:.02em;
+  }
+  .hint .in:focus{border-color:var(--amber8); background:#ffffff;}
+  .hint .main{margin-top:16px; width:100%; flex:none; box-shadow:none;}
+  /* 平台自带的右下角「豆包 AI 生成」浮窗不显示 */
+  iframe#miaoda-html-comment{display:none!important;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div hidden>
+    <audio src="assets/audio/a-bear.m4a" preload="none"></audio>
+    <audio src="assets/audio/a-cat.m4a" preload="none"></audio>
+    <audio src="assets/audio/a-dog.m4a" preload="none"></audio>
+    <audio src="assets/audio/a-duck.m4a" preload="none"></audio>
+    <audio src="assets/audio/a-elephant.m4a" preload="none"></audio>
+    <audio src="assets/audio/a-frog.m4a" preload="none"></audio>
+    <audio src="assets/audio/a-giraffe.m4a" preload="none"></audio>
+    <audio src="assets/audio/a-lion.m4a" preload="none"></audio>
+    <audio src="assets/audio/a-monkey.m4a" preload="none"></audio>
+    <audio src="assets/audio/a-panda.m4a" preload="none"></audio>
+    <audio src="assets/audio/a-pig.m4a" preload="none"></audio>
+    <audio src="assets/audio/a-rabbit.m4a" preload="none"></audio>
+    <audio src="assets/audio/a-sheep.m4a" preload="none"></audio>
+    <audio src="assets/audio/a-tiger.m4a" preload="none"></audio>
+    <audio src="assets/audio/b-arm.m4a" preload="none"></audio>
+    <audio src="assets/audio/b-ear.m4a" preload="none"></audio>
+    <audio src="assets/audio/b-eye.m4a" preload="none"></audio>
+    <audio src="assets/audio/b-finger.m4a" preload="none"></audio>
+    <audio src="assets/audio/b-foot.m4a" preload="none"></audio>
+    <audio src="assets/audio/b-hair.m4a" preload="none"></audio>
+    <audio src="assets/audio/b-hand.m4a" preload="none"></audio>
+    <audio src="assets/audio/b-head.m4a" preload="none"></audio>
+    <audio src="assets/audio/b-leg.m4a" preload="none"></audio>
+    <audio src="assets/audio/b-mouth.m4a" preload="none"></audio>
+    <audio src="assets/audio/b-nose.m4a" preload="none"></audio>
+    <audio src="assets/audio/b-tooth.m4a" preload="none"></audio>
+    <audio src="assets/audio/f-apple.m4a" preload="none"></audio>
+    <audio src="assets/audio/f-banana.m4a" preload="none"></audio>
+    <audio src="assets/audio/f-cherry.m4a" preload="none"></audio>
+    <audio src="assets/audio/f-coconut.m4a" preload="none"></audio>
+    <audio src="assets/audio/f-grape.m4a" preload="none"></audio>
+    <audio src="assets/audio/f-kiwi.m4a" preload="none"></audio>
+    <audio src="assets/audio/f-lemon.m4a" preload="none"></audio>
+    <audio src="assets/audio/f-mango.m4a" preload="none"></audio>
+    <audio src="assets/audio/f-orange.m4a" preload="none"></audio>
+    <audio src="assets/audio/f-peach.m4a" preload="none"></audio>
+    <audio src="assets/audio/f-pear.m4a" preload="none"></audio>
+    <audio src="assets/audio/f-pineapple.m4a" preload="none"></audio>
+    <audio src="assets/audio/f-strawberry.m4a" preload="none"></audio>
+    <audio src="assets/audio/f-watermelon.m4a" preload="none"></audio>
+    <audio src="assets/audio/h-bed.m4a" preload="none"></audio>
+    <audio src="assets/audio/h-bowl.m4a" preload="none"></audio>
+    <audio src="assets/audio/h-chair.m4a" preload="none"></audio>
+    <audio src="assets/audio/h-clock.m4a" preload="none"></audio>
+    <audio src="assets/audio/h-cup.m4a" preload="none"></audio>
+    <audio src="assets/audio/h-fork.m4a" preload="none"></audio>
+    <audio src="assets/audio/h-mirror.m4a" preload="none"></audio>
+    <audio src="assets/audio/h-sofa.m4a" preload="none"></audio>
+    <audio src="assets/audio/h-spoon.m4a" preload="none"></audio>
+    <audio src="assets/audio/h-table.m4a" preload="none"></audio>
+    <audio src="assets/audio/h-toothbrush.m4a" preload="none"></audio>
+    <audio src="assets/audio/h-towel.m4a" preload="none"></audio>
+    <audio src="assets/audio/question.m4a" preload="none"></audio>
+    <audio src="assets/audio/s-book.m4a" preload="none"></audio>
+    <audio src="assets/audio/s-computer.m4a" preload="none"></audio>
+    <audio src="assets/audio/s-crayon.m4a" preload="none"></audio>
+    <audio src="assets/audio/s-desk.m4a" preload="none"></audio>
+    <audio src="assets/audio/s-eraser.m4a" preload="none"></audio>
+    <audio src="assets/audio/s-notebook.m4a" preload="none"></audio>
+    <audio src="assets/audio/s-pen.m4a" preload="none"></audio>
+    <audio src="assets/audio/s-pencil.m4a" preload="none"></audio>
+    <audio src="assets/audio/s-pencilcase.m4a" preload="none"></audio>
+    <audio src="assets/audio/s-ruler.m4a" preload="none"></audio>
+    <audio src="assets/audio/s-schoolbag.m4a" preload="none"></audio>
+    <audio src="assets/audio/s-scissors.m4a" preload="none"></audio>
+    <audio src="assets/audio/t-ball.m4a" preload="none"></audio>
+    <audio src="assets/audio/t-balloon.m4a" preload="none"></audio>
+    <audio src="assets/audio/t-blocks.m4a" preload="none"></audio>
+    <audio src="assets/audio/t-bubbles.m4a" preload="none"></audio>
+    <audio src="assets/audio/t-doll.m4a" preload="none"></audio>
+    <audio src="assets/audio/t-drum.m4a" preload="none"></audio>
+    <audio src="assets/audio/t-kite.m4a" preload="none"></audio>
+    <audio src="assets/audio/t-puzzle.m4a" preload="none"></audio>
+    <audio src="assets/audio/t-robot.m4a" preload="none"></audio>
+    <audio src="assets/audio/t-spintop.m4a" preload="none"></audio>
+    <audio src="assets/audio/t-teddy.m4a" preload="none"></audio>
+    <audio src="assets/audio/t-yoyo.m4a" preload="none"></audio>
+    <audio src="assets/audio/v-ambulance.m4a" preload="none"></audio>
+    <audio src="assets/audio/v-bike.m4a" preload="none"></audio>
+    <audio src="assets/audio/v-boat.m4a" preload="none"></audio>
+    <audio src="assets/audio/v-bus.m4a" preload="none"></audio>
+    <audio src="assets/audio/v-car.m4a" preload="none"></audio>
+    <audio src="assets/audio/v-helicopter.m4a" preload="none"></audio>
+    <audio src="assets/audio/v-motorbike.m4a" preload="none"></audio>
+    <audio src="assets/audio/v-plane.m4a" preload="none"></audio>
+    <audio src="assets/audio/v-rocket.m4a" preload="none"></audio>
+    <audio src="assets/audio/v-ship.m4a" preload="none"></audio>
+    <audio src="assets/audio/v-taxi.m4a" preload="none"></audio>
+    <audio src="assets/audio/v-train.m4a" preload="none"></audio>
+    <audio src="assets/audio/w-boots.m4a" preload="none"></audio>
+    <audio src="assets/audio/w-coat.m4a" preload="none"></audio>
+    <audio src="assets/audio/w-dress.m4a" preload="none"></audio>
+    <audio src="assets/audio/w-gloves.m4a" preload="none"></audio>
+    <audio src="assets/audio/w-hat.m4a" preload="none"></audio>
+    <audio src="assets/audio/w-pants.m4a" preload="none"></audio>
+    <audio src="assets/audio/w-scarf.m4a" preload="none"></audio>
+    <audio src="assets/audio/w-shirt.m4a" preload="none"></audio>
+    <audio src="assets/audio/w-shoes.m4a" preload="none"></audio>
+    <audio src="assets/audio/w-skirt.m4a" preload="none"></audio>
+    <audio src="assets/audio/w-socks.m4a" preload="none"></audio>
+    <audio src="assets/audio/w-tshirt.m4a" preload="none"></audio>
+    <audio src="assets/audio/x-bread.m4a" preload="none"></audio>
+    <audio src="assets/audio/x-cake.m4a" preload="none"></audio>
+    <audio src="assets/audio/x-candy.m4a" preload="none"></audio>
+    <audio src="assets/audio/x-chocolate.m4a" preload="none"></audio>
+    <audio src="assets/audio/x-cookie.m4a" preload="none"></audio>
+    <audio src="assets/audio/x-egg.m4a" preload="none"></audio>
+    <audio src="assets/audio/x-hamburger.m4a" preload="none"></audio>
+    <audio src="assets/audio/x-juice.m4a" preload="none"></audio>
+    <audio src="assets/audio/x-milk.m4a" preload="none"></audio>
+    <audio src="assets/audio/x-noodles.m4a" preload="none"></audio>
+    <audio src="assets/audio/x-pizza.m4a" preload="none"></audio>
+    <audio src="assets/audio/x-rice.m4a" preload="none"></audio>
+    <audio src="assets/audio/x-sandwich.m4a" preload="none"></audio>
+    <audio src="assets/audio/x-soup.m4a" preload="none"></audio>
+    <img src="assets/b-hand.jpg" alt="" loading="lazy">
+    <img src="assets/b-eye.jpg" alt="" loading="lazy">
+    <img src="assets/b-nose.jpg" alt="" loading="lazy">
+    <img src="assets/b-mouth.jpg" alt="" loading="lazy">
+    <img src="assets/b-ear.jpg" alt="" loading="lazy">
+    <img src="assets/b-hair.jpg" alt="" loading="lazy">
+    <img src="assets/b-head.jpg" alt="" loading="lazy">
+    <img src="assets/b-arm.jpg" alt="" loading="lazy">
+    <img src="assets/b-leg.jpg" alt="" loading="lazy">
+    <img src="assets/b-finger.jpg" alt="" loading="lazy">
+    <img src="assets/b-tooth.jpg" alt="" loading="lazy">
+    <img src="assets/b-foot.jpg" alt="" loading="lazy">
+    <img src="assets/covers2/9-body.jpg" alt="" loading="lazy">
+    <img src="assets/w-shirt.jpg" alt="" loading="lazy">
+    <img src="assets/w-tshirt.jpg" alt="" loading="lazy">
+    <img src="assets/w-shoes.jpg" alt="" loading="lazy">
+    <img src="assets/w-hat.jpg" alt="" loading="lazy">
+    <img src="assets/w-coat.jpg" alt="" loading="lazy">
+    <img src="assets/w-dress.jpg" alt="" loading="lazy">
+    <img src="assets/w-skirt.jpg" alt="" loading="lazy">
+    <img src="assets/w-socks.jpg" alt="" loading="lazy">
+    <img src="assets/w-pants.jpg" alt="" loading="lazy">
+    <img src="assets/w-scarf.jpg" alt="" loading="lazy">
+    <img src="assets/w-gloves.jpg" alt="" loading="lazy">
+    <img src="assets/w-boots.jpg" alt="" loading="lazy">
+    <img src="assets/covers2/8-wear.jpg" alt="" loading="lazy">
+    <img src="assets/x-bread.jpg" alt="" loading="lazy">
+    <img src="assets/x-cake.jpg" alt="" loading="lazy">
+    <img src="assets/x-egg.jpg" alt="" loading="lazy">
+    <img src="assets/x-milk.jpg" alt="" loading="lazy">
+    <img src="assets/x-juice.jpg" alt="" loading="lazy">
+    <img src="assets/x-cookie.jpg" alt="" loading="lazy">
+    <img src="assets/x-candy.jpg" alt="" loading="lazy">
+    <img src="assets/x-chocolate.jpg" alt="" loading="lazy">
+    <img src="assets/x-hamburger.jpg" alt="" loading="lazy">
+    <img src="assets/x-sandwich.jpg" alt="" loading="lazy">
+    <img src="assets/x-pizza.jpg" alt="" loading="lazy">
+    <img src="assets/x-noodles.jpg" alt="" loading="lazy">
+    <img src="assets/x-rice.jpg" alt="" loading="lazy">
+    <img src="assets/x-soup.jpg" alt="" loading="lazy">
+    <img src="assets/covers2/7-food.jpg" alt="" loading="lazy">
+    <img src="assets/a-bear.jpg" alt="" loading="lazy">
+    <img src="assets/a-cat.jpg" alt="" loading="lazy">
+    <img src="assets/a-dog.jpg" alt="" loading="lazy">
+    <img src="assets/a-duck.jpg" alt="" loading="lazy">
+    <img src="assets/a-elephant.jpg" alt="" loading="lazy">
+    <img src="assets/a-frog.jpg" alt="" loading="lazy">
+    <img src="assets/a-giraffe.jpg" alt="" loading="lazy">
+    <img src="assets/a-lion.jpg" alt="" loading="lazy">
+    <img src="assets/a-monkey.jpg" alt="" loading="lazy">
+    <img src="assets/a-panda.jpg" alt="" loading="lazy">
+    <img src="assets/a-pig.jpg" alt="" loading="lazy">
+    <img src="assets/a-rabbit.jpg" alt="" loading="lazy">
+    <img src="assets/a-sheep.jpg" alt="" loading="lazy">
+    <img src="assets/a-tiger.jpg" alt="" loading="lazy">
+    <img src="assets/c-cover.jpg" alt="" loading="lazy">
+    <img src="assets/f-apple.jpg" alt="" loading="lazy">
+    <img src="assets/f-banana.jpg" alt="" loading="lazy">
+    <img src="assets/f-cherry.jpg" alt="" loading="lazy">
+    <img src="assets/f-coconut.jpg" alt="" loading="lazy">
+    <img src="assets/f-grape.jpg" alt="" loading="lazy">
+    <img src="assets/f-kiwi.jpg" alt="" loading="lazy">
+    <img src="assets/f-lemon.jpg" alt="" loading="lazy">
+    <img src="assets/f-mango.jpg" alt="" loading="lazy">
+    <img src="assets/f-orange.jpg" alt="" loading="lazy">
+    <img src="assets/f-peach.jpg" alt="" loading="lazy">
+    <img src="assets/f-pear.jpg" alt="" loading="lazy">
+    <img src="assets/f-pineapple.jpg" alt="" loading="lazy">
+    <img src="assets/f-strawberry.jpg" alt="" loading="lazy">
+    <img src="assets/f-watermelon.jpg" alt="" loading="lazy">
+    <img src="assets/h-bed.jpg" alt="" loading="lazy">
+    <img src="assets/h-bowl.jpg" alt="" loading="lazy">
+    <img src="assets/h-chair.jpg" alt="" loading="lazy">
+    <img src="assets/h-clock.jpg" alt="" loading="lazy">
+    <img src="assets/h-cup.jpg" alt="" loading="lazy">
+    <img src="assets/h-fork.jpg" alt="" loading="lazy">
+    <img src="assets/h-mirror.jpg" alt="" loading="lazy">
+    <img src="assets/h-sofa.jpg" alt="" loading="lazy">
+    <img src="assets/h-spoon.jpg" alt="" loading="lazy">
+    <img src="assets/h-table.jpg" alt="" loading="lazy">
+    <img src="assets/h-toothbrush.jpg" alt="" loading="lazy">
+    <img src="assets/h-towel.jpg" alt="" loading="lazy">
+    <img src="assets/s-book.jpg" alt="" loading="lazy">
+    <img src="assets/s-computer.jpg" alt="" loading="lazy">
+    <img src="assets/s-crayon.jpg" alt="" loading="lazy">
+    <img src="assets/s-desk.jpg" alt="" loading="lazy">
+    <img src="assets/s-eraser.jpg" alt="" loading="lazy">
+    <img src="assets/s-notebook.jpg" alt="" loading="lazy">
+    <img src="assets/s-pen.jpg" alt="" loading="lazy">
+    <img src="assets/s-pencil.jpg" alt="" loading="lazy">
+    <img src="assets/s-pencilcase.jpg" alt="" loading="lazy">
+    <img src="assets/s-ruler.jpg" alt="" loading="lazy">
+    <img src="assets/s-schoolbag.jpg" alt="" loading="lazy">
+    <img src="assets/s-scissors.jpg" alt="" loading="lazy">
+    <img src="assets/t-ball.jpg" alt="" loading="lazy">
+    <img src="assets/t-balloon.jpg" alt="" loading="lazy">
+    <img src="assets/t-blocks.jpg" alt="" loading="lazy">
+    <img src="assets/t-bubbles.jpg" alt="" loading="lazy">
+    <img src="assets/t-doll.jpg" alt="" loading="lazy">
+    <img src="assets/t-drum.jpg" alt="" loading="lazy">
+    <img src="assets/t-kite.jpg" alt="" loading="lazy">
+    <img src="assets/t-puzzle.jpg" alt="" loading="lazy">
+    <img src="assets/t-robot.jpg" alt="" loading="lazy">
+    <img src="assets/t-spintop.jpg" alt="" loading="lazy">
+    <img src="assets/t-teddy.jpg" alt="" loading="lazy">
+    <img src="assets/t-yoyo.jpg" alt="" loading="lazy">
+    <img src="assets/v-ambulance.jpg" alt="" loading="lazy">
+    <img src="assets/v-bike.jpg" alt="" loading="lazy">
+    <img src="assets/v-boat.jpg" alt="" loading="lazy">
+    <img src="assets/v-bus.jpg" alt="" loading="lazy">
+    <img src="assets/v-car.jpg" alt="" loading="lazy">
+    <img src="assets/v-helicopter.jpg" alt="" loading="lazy">
+    <img src="assets/v-motorbike.jpg" alt="" loading="lazy">
+    <img src="assets/v-plane.jpg" alt="" loading="lazy">
+    <img src="assets/v-rocket.jpg" alt="" loading="lazy">
+    <img src="assets/v-ship.jpg" alt="" loading="lazy">
+    <img src="assets/v-taxi.jpg" alt="" loading="lazy">
+    <img src="assets/v-train.jpg" alt="" loading="lazy">
+    <img src="assets/g-tomato.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/g-tomato.m4a" preload="none"></audio>
+    <img src="assets/g-potato.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/g-potato.m4a" preload="none"></audio>
+    <img src="assets/g-carrot.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/g-carrot.m4a" preload="none"></audio>
+    <img src="assets/g-onion.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/g-onion.m4a" preload="none"></audio>
+    <img src="assets/g-cucumber.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/g-cucumber.m4a" preload="none"></audio>
+    <img src="assets/g-corn.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/g-corn.m4a" preload="none"></audio>
+    <img src="assets/g-pepper.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/g-pepper.m4a" preload="none"></audio>
+    <img src="assets/g-cabbage.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/g-cabbage.m4a" preload="none"></audio>
+    <img src="assets/g-pumpkin.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/g-pumpkin.m4a" preload="none"></audio>
+    <img src="assets/g-mushroom.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/g-mushroom.m4a" preload="none"></audio>
+    <img src="assets/g-garlic.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/g-garlic.m4a" preload="none"></audio>
+    <img src="assets/g-broccoli.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/g-broccoli.m4a" preload="none"></audio>
+    <img src="assets/m-cow.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/m-cow.m4a" preload="none"></audio>
+    <img src="assets/m-horse.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/m-horse.m4a" preload="none"></audio>
+    <img src="assets/m-chicken.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/m-chicken.m4a" preload="none"></audio>
+    <img src="assets/m-rooster.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/m-rooster.m4a" preload="none"></audio>
+    <img src="assets/m-goose.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/m-goose.m4a" preload="none"></audio>
+    <img src="assets/m-goat.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/m-goat.m4a" preload="none"></audio>
+    <img src="assets/m-donkey.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/m-donkey.m4a" preload="none"></audio>
+    <img src="assets/m-chick.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/m-chick.m4a" preload="none"></audio>
+    <img src="assets/m-tractor.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/m-tractor.m4a" preload="none"></audio>
+    <img src="assets/m-barn.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/m-barn.m4a" preload="none"></audio>
+    <img src="assets/m-haystack.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/m-haystack.m4a" preload="none"></audio>
+    <img src="assets/m-windmill.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/m-windmill.m4a" preload="none"></audio>
+    <img src="assets/o-fish.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/o-fish.m4a" preload="none"></audio>
+    <img src="assets/o-whale.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/o-whale.m4a" preload="none"></audio>
+    <img src="assets/o-shark.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/o-shark.m4a" preload="none"></audio>
+    <img src="assets/o-dolphin.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/o-dolphin.m4a" preload="none"></audio>
+    <img src="assets/o-crab.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/o-crab.m4a" preload="none"></audio>
+    <img src="assets/o-octopus.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/o-octopus.m4a" preload="none"></audio>
+    <img src="assets/o-turtle.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/o-turtle.m4a" preload="none"></audio>
+    <img src="assets/o-starfish.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/o-starfish.m4a" preload="none"></audio>
+    <img src="assets/o-seahorse.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/o-seahorse.m4a" preload="none"></audio>
+    <img src="assets/o-jellyfish.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/o-jellyfish.m4a" preload="none"></audio>
+    <img src="assets/o-penguin.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/o-penguin.m4a" preload="none"></audio>
+    <img src="assets/o-seal.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/o-seal.m4a" preload="none"></audio>
+    <img src="assets/n-tree.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/n-tree.m4a" preload="none"></audio>
+    <img src="assets/n-flower.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/n-flower.m4a" preload="none"></audio>
+    <img src="assets/n-leaf.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/n-leaf.m4a" preload="none"></audio>
+    <img src="assets/n-grass.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/n-grass.m4a" preload="none"></audio>
+    <img src="assets/n-butterfly.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/n-butterfly.m4a" preload="none"></audio>
+    <img src="assets/n-bee.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/n-bee.m4a" preload="none"></audio>
+    <img src="assets/n-bird.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/n-bird.m4a" preload="none"></audio>
+    <img src="assets/n-ladybug.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/n-ladybug.m4a" preload="none"></audio>
+    <img src="assets/n-ant.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/n-ant.m4a" preload="none"></audio>
+    <img src="assets/n-seed.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/n-seed.m4a" preload="none"></audio>
+    <img src="assets/n-rock.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/n-rock.m4a" preload="none"></audio>
+    <img src="assets/n-nest.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/n-nest.m4a" preload="none"></audio>
+    <img src="assets/p-mother.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/p-mother.m4a" preload="none"></audio>
+    <img src="assets/p-father.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/p-father.m4a" preload="none"></audio>
+    <img src="assets/p-sister.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/p-sister.m4a" preload="none"></audio>
+    <img src="assets/p-brother.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/p-brother.m4a" preload="none"></audio>
+    <img src="assets/p-baby.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/p-baby.m4a" preload="none"></audio>
+    <img src="assets/p-grandma.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/p-grandma.m4a" preload="none"></audio>
+    <img src="assets/p-grandpa.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/p-grandpa.m4a" preload="none"></audio>
+    <img src="assets/p-aunt.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/p-aunt.m4a" preload="none"></audio>
+    <img src="assets/p-uncle.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/p-uncle.m4a" preload="none"></audio>
+    <img src="assets/p-cousin.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/p-cousin.m4a" preload="none"></audio>
+    <img src="assets/p-friend.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/p-friend.m4a" preload="none"></audio>
+    <img src="assets/p-family.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/p-family.m4a" preload="none"></audio>
+    <img src="assets/q-pot.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/q-pot.m4a" preload="none"></audio>
+    <img src="assets/q-pan.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/q-pan.m4a" preload="none"></audio>
+    <img src="assets/q-plate.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/q-plate.m4a" preload="none"></audio>
+    <img src="assets/q-knife.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/q-knife.m4a" preload="none"></audio>
+    <img src="assets/q-glass.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/q-glass.m4a" preload="none"></audio>
+    <img src="assets/q-bottle.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/q-bottle.m4a" preload="none"></audio>
+    <img src="assets/q-kettle.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/q-kettle.m4a" preload="none"></audio>
+    <img src="assets/q-chopsticks.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/q-chopsticks.m4a" preload="none"></audio>
+    <img src="assets/q-fridge.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/q-fridge.m4a" preload="none"></audio>
+    <img src="assets/q-stove.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/q-stove.m4a" preload="none"></audio>
+    <img src="assets/q-sink.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/q-sink.m4a" preload="none"></audio>
+    <img src="assets/q-apron.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/q-apron.m4a" preload="none"></audio>
+    <img src="assets/c-school.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/c-school.m4a" preload="none"></audio>
+    <img src="assets/c-teacher.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/c-teacher.m4a" preload="none"></audio>
+    <img src="assets/c-student.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/c-student.m4a" preload="none"></audio>
+    <img src="assets/c-classroom.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/c-classroom.m4a" preload="none"></audio>
+    <img src="assets/c-library.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/c-library.m4a" preload="none"></audio>
+    <img src="assets/c-playground.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/c-playground.m4a" preload="none"></audio>
+    <img src="assets/c-blackboard.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/c-blackboard.m4a" preload="none"></audio>
+    <img src="assets/c-chalk.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/c-chalk.m4a" preload="none"></audio>
+    <img src="assets/c-bell.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/c-bell.m4a" preload="none"></audio>
+    <img src="assets/c-flag.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/c-flag.m4a" preload="none"></audio>
+    <img src="assets/c-slide.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/c-slide.m4a" preload="none"></audio>
+    <img src="assets/c-swing.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/c-swing.m4a" preload="none"></audio>
+    <img src="assets/u-house.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/u-house.m4a" preload="none"></audio>
+    <img src="assets/u-building.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/u-building.m4a" preload="none"></audio>
+    <img src="assets/u-shop.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/u-shop.m4a" preload="none"></audio>
+    <img src="assets/u-supermarket.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/u-supermarket.m4a" preload="none"></audio>
+    <img src="assets/u-park.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/u-park.m4a" preload="none"></audio>
+    <img src="assets/u-street.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/u-street.m4a" preload="none"></audio>
+    <img src="assets/u-bridge.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/u-bridge.m4a" preload="none"></audio>
+    <img src="assets/u-hospital.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/u-hospital.m4a" preload="none"></audio>
+    <img src="assets/u-bank.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/u-bank.m4a" preload="none"></audio>
+    <img src="assets/u-restaurant.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/u-restaurant.m4a" preload="none"></audio>
+    <img src="assets/u-cinema.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/u-cinema.m4a" preload="none"></audio>
+    <img src="assets/u-museum.jpg" alt="" loading="lazy">
+    <audio src="assets/audio/u-museum.m4a" preload="none"></audio>
+  <img src="assets/covers2/1-fruit.jpg" alt=""><img src="assets/covers2/2-zoo.jpg" alt=""><img src="assets/covers2/3-road.jpg" alt=""><img src="assets/covers2/4-home.jpg" alt=""><img src="assets/covers2/5-bag.jpg" alt=""><img src="assets/covers2/6-toy.jpg" alt=""></div>
+
+  <!-- ===== 关卡地图 ===== -->
+  <section id="home" class="screen on">
+    <div class="hero">
+      <div class="hrow">
+        <div>
+          <div class="hi s16"><span>Hi，</span><b id="whoName">小朋友</b><button class="who" id="whoBtn" aria-label="改名字">改</button></div>
+          <div class="dt s13" id="hiDate">今天</div>
+        </div>
+        <div class="ava"><img src="assets/icon-192.png" alt=""></div>
+      </div>
+      <h1 class="h1">看图说词</h1>
+      <div class="stats">
+        <div class="stat">
+          <i class="sic k1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h4.5A3.5 3.5 0 0112 8.5V19a2.5 2.5 0 00-2.5-2.5H4z"/><path d="M20 5h-4.5A3.5 3.5 0 0012 8.5V19a2.5 2.5 0 012.5-2.5H20z"/></svg></i>
+          <b class="s34" id="wordTotal">114</b>
+          <span class="s13">个词</span>
+        </div>
+        <div class="stat">
+          <i class="sic k2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.4l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.9l6.1-.9z"/></svg></i>
+          <b class="s34" id="starTotal">0</b>
+          <span class="s13">颗星</span>
+        </div>
+        <div class="stat dash">
+          <i class="sic k3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18"/><path d="M6 4.5h12l-2.6 4 2.6 4H6"/></svg></i>
+          <b class="s34" id="levelTotal">9</b>
+          <span class="s13">关</span>
+        </div>
+      </div>
+    </div>
+    <div class="map" id="map"></div>
+  </section>
+
+  <!-- ===== 关卡封面 ===== -->
+  <section id="intro" class="screen">
+    <div class="top">
+      <button class="rnd" id="introBack" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="ttl">
+        <b class="s16" id="iTitle">水果园</b>
+        <span class="s13" id="iSub">14 个词</span>
+      </div>
+      <div class="rnd" aria-hidden="true" style="border:0;background:transparent;"></div>
+    </div>
+    <div class="cvr"><img id="cvrImg" alt=""><span class="ct" id="cvrT"></span></div>
+    <div class="introFoot">
+      <div class="autoRow">
+        <span class="s13">连播模式</span>
+        <button class="sw" id="autoSw" role="switch" aria-checked="false" aria-label="连播模式"><i></i></button>
+      </div>
+      <div class="ctl introCtl">
+        <button class="main" id="cvrStart"><span>开始闯关</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 闯关 ===== -->
+  <section id="play" class="screen">
+    <div class="top">
+      <button class="rnd" id="backBtn" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="ttl">
+        <b class="s16" id="pTitle">水果园</b>
+        <span class="s13" id="pSub">1 / 14</span>
+      </div>
+      <button class="rnd" id="setBtn" aria-label="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      </button>
+    </div>
+    <div class="track"><i id="barFill"></i></div>
+
+    <div class="stage">
+      <div class="card" id="card">
+        <div class="pic" id="pic"></div>
+        <div class="q">
+          <div class="en s34">What's this?</div>
+          <div class="zh s13">这是什么</div>
+        </div>
+        <div class="rv">
+          <div class="cnt" id="count">
+            <div class="num" id="countNum">3</div>
+            <div class="tip s13">想一想</div>
+          </div>
+          <div class="ans" id="answer">
+            <span class="syl s13" id="aSeg"></span>
+            <span class="w s34" id="aWord"></span>
+            <span class="z s13" id="aZh"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ctl">
+      <button class="ghost" id="ghostBtn">再听一遍</button>
+      <button class="main" id="mainBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+        <span id="mainTxt">揭晓</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== 结算 ===== -->
+  <div class="mask" id="mask"></div>
+  <div class="done" id="done">
+    <div class="box">
+      <div class="stars" id="doneStars"></div>
+      <div class="cap s13">说对</div>
+      <div class="num s60" id="doneNum">12</div>
+      <div class="lb s13" id="doneLabel">共 14 个词</div>
+      <div class="btns">
+        <button class="ghost" id="againBtn">再玩一遍</button>
+        <button class="main" id="nextBtn"><span id="nextTxt">下一关</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 设置 ===== -->
+  <div class="sheet" id="sheet">
+    <h3 class="s16">播放设置</h3>
+    <div class="row">
+      <span class="s16">揭晓前倒数</span>
+      <div class="seg" data-key="count">
+        <button data-v="2"><span>2 秒</span></button><button data-v="3"><span>3 秒</span></button><button data-v="5"><span>5 秒</span></button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="s16">朗读语速</span>
+      <div class="seg" data-key="rate">
+        <button data-v="0.7"><span>慢</span></button><button data-v="0.85"><span>正常</span></button><button data-v="1"><span>快</span></button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="s16">连播模式</span>
+      <div class="seg" data-key="auto">
+        <button data-v="0"><span>关</span></button><button data-v="1"><span>开</span></button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="s16">试听声音</span>
+      <button class="ghost mini" id="tryBtn">听一下</button>
+    </div>
+    <div class="row">
+      <span class="s16">放到主屏幕</span>
+      <button class="ghost mini" id="hintBtn">看方法</button>
+    </div>
+    <button class="main" id="sheetDone"><span>好了</span></button>
+  </div>
+
+  <!-- ===== 叫什么名字 ===== -->
+  <div class="hint" id="who">
+    <div class="veil"></div>
+    <div class="box">
+      <h4 class="s16">你叫什么名字</h4>
+      <p class="s13">写上自己的名字，星星记在这个名字下面。</p>
+      <input class="in" id="whoIn" maxlength="8" placeholder="名字" autocomplete="off">
+      <button class="main" id="whoOk"><span>开始玩</span></button>
+    </div>
+  </div>
+
+  <!-- ===== 主屏幕说明 ===== -->
+  <div class="hint" id="hint">
+    <div class="veil"></div>
+    <div class="box">
+      <h4 class="s16">加到主屏幕</h4>
+      <p class="s13">加好后，桌面多一个图标，点开直接玩。</p>
+      <div class="step"><b class="s13">1</b><span class="s13">微信里打开的，先点右上角「更多」，选「在浏览器打开」。</span></div>
+      <div class="step"><b class="s13">2</b><span class="s13">用 Safari 打开，点底部中间的分享按钮。</span></div>
+      <div class="step"><b class="s13">3</b><span class="s13">菜单往上划，找到「添加到主屏幕」，点右上角「添加」。</span></div>
+      <p class="s13 note">安卓：浏览器菜单里选「添加到主屏幕」。</p>
+      <button class="main" id="hintOk"><span>知道了</span></button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* =========================================================
+   关卡与词表
+   ========================================================= */
+const LEVELS = [
+  { name:'水果园', cls:'c1', cover:'assets/f-strawberry.jpg', words:[
+    {img:'assets/f-apple.jpg',      w:'apple',      seg:'ap-ple',        zh:'苹果',  s:'This is an apple.'},
+    {img:'assets/f-banana.jpg',     w:'banana',     seg:'ba-na-na',      zh:'香蕉',  s:'This is a banana.'},
+    {img:'assets/f-orange.jpg',     w:'orange',     seg:'or-ange',       zh:'橙子',  s:'This is an orange.'},
+    {img:'assets/f-pear.jpg',       w:'pear',       seg:'pear',          zh:'梨',    s:'This is a pear.'},
+    {img:'assets/f-grape.jpg',      w:'grape',      seg:'grape',         zh:'葡萄',  s:'This is a grape.'},
+    {img:'assets/f-lemon.jpg',      w:'lemon',      seg:'lem-on',        zh:'柠檬',  s:'This is a lemon.'},
+    {img:'assets/f-peach.jpg',      w:'peach',      seg:'peach',         zh:'桃子',  s:'This is a peach.'},
+    {img:'assets/f-watermelon.jpg', w:'watermelon', seg:'wa-ter-mel-on',  zh:'西瓜',  s:'This is a watermelon.'},
+    {img:'assets/f-strawberry.jpg', w:'strawberry', seg:'straw-ber-ry',  zh:'草莓',  s:'This is a strawberry.'},
+    {img:'assets/f-mango.jpg',      w:'mango',      seg:'man-go',        zh:'芒果',  s:'This is a mango.'},
+    {img:'assets/f-pineapple.jpg',  w:'pineapple',  seg:'pine-ap-ple',   zh:'菠萝',  s:'This is a pineapple.'},
+    {img:'assets/f-kiwi.jpg',       w:'kiwi',       seg:'ki-wi',         zh:'猕猴桃', s:'This is a kiwi.'},
+    {img:'assets/f-cherry.jpg',     w:'cherry',     seg:'cher-ry',       zh:'樱桃',  s:'This is a cherry.'},
+    {img:'assets/f-coconut.jpg',    w:'coconut',    seg:'co-co-nut',     zh:'椰子',  s:'This is a coconut.'}
+  ]},
+  { name:'动物园', cls:'c2', cover:'assets/a-panda.jpg', words:[
+    {img:'assets/a-cat.jpg',      w:'cat',      seg:'cat',       zh:'猫',    s:'This is a cat.'},
+    {img:'assets/a-dog.jpg',      w:'dog',      seg:'dog',       zh:'狗',    s:'This is a dog.'},
+    {img:'assets/a-rabbit.jpg',   w:'rabbit',   seg:'rab-bit',   zh:'兔子',  s:'This is a rabbit.'},
+    {img:'assets/a-panda.jpg',    w:'panda',    seg:'pan-da',    zh:'熊猫',  s:'This is a panda.'},
+    {img:'assets/a-tiger.jpg',    w:'tiger',    seg:'ti-ger',    zh:'老虎',  s:'This is a tiger.'},
+    {img:'assets/a-elephant.jpg', w:'elephant', seg:'el-e-phant', zh:'大象', s:'This is an elephant.'},
+    {img:'assets/a-monkey.jpg',   w:'monkey',   seg:'mon-key',   zh:'猴子',  s:'This is a monkey.'},
+    {img:'assets/a-duck.jpg',     w:'duck',     seg:'duck',      zh:'鸭子',  s:'This is a duck.'},
+    {img:'assets/a-pig.jpg',      w:'pig',      seg:'pig',       zh:'猪',    s:'This is a pig.'},
+    {img:'assets/a-bear.jpg',     w:'bear',     seg:'bear',      zh:'熊',    s:'This is a bear.'},
+    {img:'assets/a-lion.jpg',     w:'lion',     seg:'li-on',     zh:'狮子',  s:'This is a lion.'},
+    {img:'assets/a-giraffe.jpg',  w:'giraffe',  seg:'gi-raffe',  zh:'长颈鹿', s:'This is a giraffe.'},
+    {img:'assets/a-frog.jpg',     w:'frog',     seg:'frog',      zh:'青蛙',  s:'This is a frog.'},
+    {img:'assets/a-sheep.jpg',    w:'sheep',    seg:'sheep',     zh:'绵羊',  s:'This is a sheep.'}
+  ]},
+  { name:'大马路', cls:'c3', cover:'assets/v-bus.jpg', words:[
+    {img:'assets/v-car.jpg',        w:'car',        seg:'car',            zh:'小汽车', s:'This is a car.'},
+    {img:'assets/v-bus.jpg',        w:'bus',        seg:'bus',            zh:'公交车', s:'This is a bus.'},
+    {img:'assets/v-bike.jpg',       w:'bike',       seg:'bike',           zh:'自行车', s:'This is a bike.'},
+    {img:'assets/v-plane.jpg',      w:'plane',      seg:'plane',          zh:'飞机',  s:'This is a plane.'},
+    {img:'assets/v-train.jpg',      w:'train',      seg:'train',          zh:'火车',  s:'This is a train.'},
+    {img:'assets/v-boat.jpg',       w:'boat',       seg:'boat',           zh:'小船',  s:'This is a boat.'},
+    {img:'assets/v-ship.jpg',       w:'ship',       seg:'ship',           zh:'轮船',  s:'This is a ship.'},
+    {img:'assets/v-taxi.jpg',       w:'taxi',       seg:'tax-i',          zh:'出租车', s:'This is a taxi.'},
+    {img:'assets/v-motorbike.jpg',  w:'motorbike',  seg:'mo-tor-bike',    zh:'摩托车', s:'This is a motorbike.'},
+    {img:'assets/v-ambulance.jpg',  w:'ambulance',  seg:'am-bu-lance',    zh:'救护车', s:'This is an ambulance.'},
+    {img:'assets/v-helicopter.jpg', w:'helicopter', seg:'he-li-cop-ter',  zh:'直升机', s:'This is a helicopter.'},
+    {img:'assets/v-rocket.jpg',     w:'rocket',     seg:'rock-et',        zh:'火箭',  s:'This is a rocket.'}
+  ]},
+  { name:'我的家', cls:'c4', cover:'assets/h-bed.jpg', words:[
+    {img:'assets/h-bed.jpg',      w:'bed',        seg:'bed',        zh:'床',    s:'This is a bed.'},
+    {img:'assets/h-chair.jpg',    w:'chair',      seg:'chair',      zh:'椅子',  s:'This is a chair.'},
+    {img:'assets/h-table.jpg',    w:'table',      seg:'ta-ble',     zh:'桌子',  s:'This is a table.'},
+    {img:'assets/h-sofa.jpg',     w:'sofa',       seg:'so-fa',      zh:'沙发',  s:'This is a sofa.'},
+    {img:'assets/h-clock.jpg',    w:'clock',      seg:'clock',      zh:'时钟',  s:'This is a clock.'},
+    {img:'assets/h-cup.jpg',      w:'cup',        seg:'cup',        zh:'杯子',  s:'This is a cup.'},
+    {img:'assets/h-spoon.jpg',    w:'spoon',      seg:'spoon',      zh:'勺子',  s:'This is a spoon.'},
+    {img:'assets/h-fork.jpg',     w:'fork',       seg:'fork',       zh:'叉子',  s:'This is a fork.'},
+    {img:'assets/h-bowl.jpg',     w:'bowl',       seg:'bowl',       zh:'碗',    s:'This is a bowl.'},
+    {img:'assets/h-toothbrush.jpg', w:'toothbrush', seg:'tooth-brush', zh:'牙刷', s:'This is a toothbrush.'},
+    {img:'assets/h-towel.jpg',    w:'towel',      seg:'tow-el',     zh:'毛巾',  s:'This is a towel.'},
+    {img:'assets/h-mirror.jpg',   w:'mirror',     seg:'mir-ror',    zh:'镜子',  s:'This is a mirror.'}
+  ]},
+  { name:'小书包', cls:'c5', cover:'assets/s-schoolbag.jpg', words:[
+    {img:'assets/s-pencil.jpg',     w:'pencil',     seg:'pen-cil',      zh:'铅笔',  s:'This is a pencil.'},
+    {img:'assets/s-pen.jpg',        w:'pen',        seg:'pen',          zh:'钢笔',  s:'This is a pen.'},
+    {img:'assets/s-book.jpg',       w:'book',       seg:'book',         zh:'书',    s:'This is a book.'},
+    {img:'assets/s-notebook.jpg',   w:'notebook',   seg:'note-book',    zh:'本子',  s:'This is a notebook.'},
+    {img:'assets/s-schoolbag.jpg',  w:'schoolbag',  seg:'school-bag',   zh:'书包',  s:'This is a schoolbag.'},
+    {img:'assets/s-pencilcase.jpg', w:'pencil case', seg:'pen-cil case', zh:'笔袋', s:'This is a pencil case.'},
+    {img:'assets/s-ruler.jpg',      w:'ruler',      seg:'ru-ler',       zh:'尺子',  s:'This is a ruler.'},
+    {img:'assets/s-eraser.jpg',     w:'eraser',     seg:'e-ra-ser',     zh:'橡皮',  s:'This is an eraser.'},
+    {img:'assets/s-crayon.jpg',     w:'crayon',     seg:'cray-on',      zh:'蜡笔',  s:'This is a crayon.'},
+    {img:'assets/s-scissors.jpg',   w:'scissors',   seg:'scis-sors',    zh:'剪刀',  s:'These are scissors.'},
+    {img:'assets/s-desk.jpg',       w:'desk',       seg:'desk',         zh:'书桌',  s:'This is a desk.'},
+    {img:'assets/s-computer.jpg',   w:'computer',   seg:'com-pu-ter',   zh:'电脑',  s:'This is a computer.'}
+  ]},
+  { name:'玩具箱', cls:'c6', cover:'assets/t-teddy.jpg', words:[
+    {img:'assets/t-ball.jpg',    w:'ball',        seg:'ball',         zh:'球',    s:'This is a ball.'},
+    {img:'assets/t-balloon.jpg', w:'balloon',     seg:'bal-loon',     zh:'气球',  s:'This is a balloon.'},
+    {img:'assets/t-kite.jpg',    w:'kite',        seg:'kite',         zh:'风筝',  s:'This is a kite.'},
+    {img:'assets/t-teddy.jpg',   w:'teddy bear',  seg:'ted-dy bear',  zh:'泰迪熊', s:'This is a teddy bear.'},
+    {img:'assets/t-doll.jpg',    w:'doll',        seg:'doll',         zh:'娃娃',  s:'This is a doll.'},
+    {img:'assets/t-blocks.jpg',  w:'blocks',      seg:'blocks',       zh:'积木',  s:'These are blocks.'},
+    {img:'assets/t-drum.jpg',    w:'drum',        seg:'drum',         zh:'小鼓',  s:'This is a drum.'},
+    {img:'assets/t-robot.jpg',   w:'robot',       seg:'ro-bot',       zh:'机器人', s:'This is a robot.'},
+    {img:'assets/t-puzzle.jpg',  w:'puzzle',      seg:'puz-zle',      zh:'拼图',  s:'This is a puzzle.'},
+    {img:'assets/t-bubbles.jpg', w:'bubbles',     seg:'bub-bles',     zh:'泡泡',  s:'These are bubbles.'},
+    {img:'assets/t-spintop.jpg', w:'spinning top', seg:'spin-ning top', zh:'陀螺', s:'This is a spinning top.'},
+    {img:'assets/t-yoyo.jpg',    w:'yo-yo',       seg:'yo-yo',        zh:'悠悠球', s:'This is a yo-yo.'}
+  ]},
+  { name:'食物', cls:'c7', cover:'assets/x-bread.jpg', words:[
+    {img:'assets/x-bread.jpg',     w:'bread',      seg:'bread',      zh:'面包',  s:'This is bread.'},
+    {img:'assets/x-cake.jpg',      w:'cake',       seg:'cake',       zh:'蛋糕',  s:'This is a cake.'},
+    {img:'assets/x-egg.jpg',       w:'egg',        seg:'egg',        zh:'鸡蛋',  s:'This is an egg.'},
+    {img:'assets/x-milk.jpg',      w:'milk',       seg:'milk',       zh:'牛奶',  s:'This is milk.'},
+    {img:'assets/x-juice.jpg',     w:'juice',      seg:'juice',      zh:'果汁',  s:'This is juice.'},
+    {img:'assets/x-cookie.jpg',    w:'cookie',     seg:'cook-ie',    zh:'曲奇',  s:'This is a cookie.'},
+    {img:'assets/x-candy.jpg',     w:'candy',      seg:'can-dy',     zh:'糖果',  s:'This is a candy.'},
+    {img:'assets/x-chocolate.jpg', w:'chocolate',  seg:'choc-o-late', zh:'巧克力', s:'This is chocolate.'},
+    {img:'assets/x-hamburger.jpg', w:'hamburger',  seg:'ham-bur-ger', zh:'汉堡',  s:'This is a hamburger.'},
+    {img:'assets/x-sandwich.jpg',  w:'sandwich',   seg:'sand-wich',  zh:'三明治', s:'This is a sandwich.'},
+    {img:'assets/x-pizza.jpg',     w:'pizza',      seg:'piz-za',     zh:'披萨',  s:'This is a pizza.'},
+    {img:'assets/x-noodles.jpg',   w:'noodles',    seg:'noo-dles',   zh:'面条',  s:'These are noodles.'},
+    {img:'assets/x-rice.jpg',      w:'rice',       seg:'rice',       zh:'米饭',  s:'This is rice.'},
+    {img:'assets/x-soup.jpg',      w:'soup',       seg:'soup',       zh:'汤',    s:'This is soup.'}
+  ]},
+  { name:'小衣柜', cls:'c8', cover:'assets/w-shirt.jpg', words:[
+    {img:'assets/w-shirt.jpg',  w:'shirt',   seg:'shirt',  zh:'衬衫',  s:''},
+    {img:'assets/w-tshirt.jpg', w:'t-shirt', seg:'t-shirt', zh:'T恤',  s:''},
+    {img:'assets/w-shoes.jpg',  w:'shoes',   seg:'shoes',  zh:'鞋子',  s:''},
+    {img:'assets/w-hat.jpg',    w:'hat',     seg:'hat',    zh:'帽子',  s:''},
+    {img:'assets/w-coat.jpg',   w:'coat',    seg:'coat',   zh:'外套',  s:''},
+    {img:'assets/w-dress.jpg',  w:'dress',   seg:'dress',  zh:'连衣裙', s:''},
+    {img:'assets/w-skirt.jpg',  w:'skirt',   seg:'skirt',  zh:'短裙',  s:''},
+    {img:'assets/w-socks.jpg',  w:'socks',   seg:'socks',  zh:'袜子',  s:''},
+    {img:'assets/w-pants.jpg',  w:'pants',   seg:'pants',  zh:'长裤',  s:''},
+    {img:'assets/w-scarf.jpg',  w:'scarf',   seg:'scarf',  zh:'围巾',  s:''},
+    {img:'assets/w-gloves.jpg', w:'gloves',  seg:'gloves', zh:'手套',  s:''},
+    {img:'assets/w-boots.jpg',  w:'boots',   seg:'boots',  zh:'靴子',  s:''}
+  ]},
+  { name:'我的身体', cls:'c9', cover:'assets/b-hand.jpg', words:[
+    {img:'assets/b-hand.jpg',   w:'hand',   seg:'hand',    zh:'手',   s:''},
+    {img:'assets/b-eye.jpg',    w:'eye',    seg:'eye',     zh:'眼睛', s:''},
+    {img:'assets/b-nose.jpg',   w:'nose',   seg:'nose',    zh:'鼻子', s:''},
+    {img:'assets/b-mouth.jpg',  w:'mouth',  seg:'mouth',   zh:'嘴巴', s:''},
+    {img:'assets/b-ear.jpg',    w:'ear',    seg:'ear',     zh:'耳朵', s:''},
+    {img:'assets/b-hair.jpg',   w:'hair',   seg:'hair',    zh:'头发', s:''},
+    {img:'assets/b-head.jpg',   w:'head',   seg:'head',    zh:'头',   s:''},
+    {img:'assets/b-arm.jpg',    w:'arm',    seg:'arm',     zh:'手臂', s:''},
+    {img:'assets/b-leg.jpg',    w:'leg',    seg:'leg',     zh:'腿',   s:''},
+    {img:'assets/b-finger.jpg', w:'finger', seg:'fin-ger', zh:'手指', s:''},
+    {img:'assets/b-tooth.jpg',  w:'tooth',  seg:'tooth',   zh:'牙齿', s:''},
+    {img:'assets/b-foot.jpg',   w:'foot',   seg:'foot',    zh:'脚',   s:''}
+  ]},
+  { name:'蔬菜园', cls:'c10', cover:'assets/covers2/10-veg.jpg', words:[
+    {img:'assets/g-tomato.jpg', w:'tomato', seg:'to-ma-to', zh:'番茄', s:''},
+    {img:'assets/g-potato.jpg', w:'potato', seg:'po-ta-to', zh:'土豆', s:''},
+    {img:'assets/g-carrot.jpg', w:'carrot', seg:'car-rot', zh:'胡萝卜', s:''},
+    {img:'assets/g-onion.jpg', w:'onion', seg:'on-ion', zh:'洋葱', s:''},
+    {img:'assets/g-cucumber.jpg', w:'cucumber', seg:'cu-cum-ber', zh:'黄瓜', s:''},
+    {img:'assets/g-corn.jpg', w:'corn', seg:'corn', zh:'玉米', s:''},
+    {img:'assets/g-pepper.jpg', w:'pepper', seg:'pep-per', zh:'彩椒', s:''},
+    {img:'assets/g-cabbage.jpg', w:'cabbage', seg:'cab-bage', zh:'卷心菜', s:''},
+    {img:'assets/g-pumpkin.jpg', w:'pumpkin', seg:'pump-kin', zh:'南瓜', s:''},
+    {img:'assets/g-mushroom.jpg', w:'mushroom', seg:'mush-room', zh:'蘑菇', s:''},
+    {img:'assets/g-garlic.jpg', w:'garlic', seg:'gar-lic', zh:'大蒜', s:''},
+    {img:'assets/g-broccoli.jpg', w:'broccoli', seg:'broc-co-li', zh:'西兰花', s:''}
+  ]},
+  { name:'农场里', cls:'c11', cover:'assets/covers2/11-farm.jpg', words:[
+    {img:'assets/m-cow.jpg', w:'cow', seg:'cow', zh:'奶牛', s:''},
+    {img:'assets/m-horse.jpg', w:'horse', seg:'horse', zh:'马', s:''},
+    {img:'assets/m-chicken.jpg', w:'chicken', seg:'chick-en', zh:'鸡', s:''},
+    {img:'assets/m-rooster.jpg', w:'rooster', seg:'roost-er', zh:'公鸡', s:''},
+    {img:'assets/m-goose.jpg', w:'goose', seg:'goose', zh:'鹅', s:''},
+    {img:'assets/m-goat.jpg', w:'goat', seg:'goat', zh:'山羊', s:''},
+    {img:'assets/m-donkey.jpg', w:'donkey', seg:'don-key', zh:'驴', s:''},
+    {img:'assets/m-chick.jpg', w:'chick', seg:'chick', zh:'小鸡', s:''},
+    {img:'assets/m-tractor.jpg', w:'tractor', seg:'trac-tor', zh:'拖拉机', s:''},
+    {img:'assets/m-barn.jpg', w:'barn', seg:'barn', zh:'谷仓', s:''},
+    {img:'assets/m-haystack.jpg', w:'haystack', seg:'hay-stack', zh:'草堆', s:''},
+    {img:'assets/m-windmill.jpg', w:'windmill', seg:'wind-mill', zh:'风车', s:''}
+  ]},
+  { name:'海洋馆', cls:'c12', cover:'assets/covers2/12-sea.jpg', words:[
+    {img:'assets/o-fish.jpg', w:'fish', seg:'fish', zh:'鱼', s:''},
+    {img:'assets/o-whale.jpg', w:'whale', seg:'whale', zh:'鲸鱼', s:''},
+    {img:'assets/o-shark.jpg', w:'shark', seg:'shark', zh:'鲨鱼', s:''},
+    {img:'assets/o-dolphin.jpg', w:'dolphin', seg:'dol-phin', zh:'海豚', s:''},
+    {img:'assets/o-crab.jpg', w:'crab', seg:'crab', zh:'螃蟹', s:''},
+    {img:'assets/o-octopus.jpg', w:'octopus', seg:'oc-to-pus', zh:'章鱼', s:''},
+    {img:'assets/o-turtle.jpg', w:'turtle', seg:'tur-tle', zh:'海龟', s:''},
+    {img:'assets/o-starfish.jpg', w:'starfish', seg:'star-fish', zh:'海星', s:''},
+    {img:'assets/o-seahorse.jpg', w:'seahorse', seg:'sea-horse', zh:'海马', s:''},
+    {img:'assets/o-jellyfish.jpg', w:'jellyfish', seg:'jel-ly-fish', zh:'水母', s:''},
+    {img:'assets/o-penguin.jpg', w:'penguin', seg:'pen-guin', zh:'企鹅', s:''},
+    {img:'assets/o-seal.jpg', w:'seal', seg:'seal', zh:'海豹', s:''}
+  ]},
+  { name:'花园里', cls:'c13', cover:'assets/covers2/13-garden.jpg', words:[
+    {img:'assets/n-tree.jpg', w:'tree', seg:'tree', zh:'树', s:''},
+    {img:'assets/n-flower.jpg', w:'flower', seg:'flow-er', zh:'花', s:''},
+    {img:'assets/n-leaf.jpg', w:'leaf', seg:'leaf', zh:'叶子', s:''},
+    {img:'assets/n-grass.jpg', w:'grass', seg:'grass', zh:'草', s:''},
+    {img:'assets/n-butterfly.jpg', w:'butterfly', seg:'but-ter-fly', zh:'蝴蝶', s:''},
+    {img:'assets/n-bee.jpg', w:'bee', seg:'bee', zh:'蜜蜂', s:''},
+    {img:'assets/n-bird.jpg', w:'bird', seg:'bird', zh:'鸟', s:''},
+    {img:'assets/n-ladybug.jpg', w:'ladybug', seg:'la-dy-bug', zh:'瓢虫', s:''},
+    {img:'assets/n-ant.jpg', w:'ant', seg:'ant', zh:'蚂蚁', s:''},
+    {img:'assets/n-seed.jpg', w:'seed', seg:'seed', zh:'种子', s:''},
+    {img:'assets/n-rock.jpg', w:'rock', seg:'rock', zh:'石头', s:''},
+    {img:'assets/n-nest.jpg', w:'nest', seg:'nest', zh:'鸟窝', s:''}
+  ]},
+  { name:'家人们', cls:'c14', cover:'assets/covers2/14-people.jpg', words:[
+    {img:'assets/p-mother.jpg', w:'mother', seg:'moth-er', zh:'妈妈', s:''},
+    {img:'assets/p-father.jpg', w:'father', seg:'fa-ther', zh:'爸爸', s:''},
+    {img:'assets/p-sister.jpg', w:'sister', seg:'sis-ter', zh:'姐姐', s:''},
+    {img:'assets/p-brother.jpg', w:'brother', seg:'broth-er', zh:'弟弟', s:''},
+    {img:'assets/p-baby.jpg', w:'baby', seg:'ba-by', zh:'宝宝', s:''},
+    {img:'assets/p-grandma.jpg', w:'grandma', seg:'grand-ma', zh:'奶奶', s:''},
+    {img:'assets/p-grandpa.jpg', w:'grandpa', seg:'grand-pa', zh:'爷爷', s:''},
+    {img:'assets/p-aunt.jpg', w:'aunt', seg:'aunt', zh:'阿姨', s:''},
+    {img:'assets/p-uncle.jpg', w:'uncle', seg:'un-cle', zh:'舅舅', s:''},
+    {img:'assets/p-cousin.jpg', w:'cousin', seg:'cou-sin', zh:'表哥', s:''},
+    {img:'assets/p-friend.jpg', w:'friend', seg:'friend', zh:'朋友', s:''},
+    {img:'assets/p-family.jpg', w:'family', seg:'fam-i-ly', zh:'一家人', s:''}
+  ]},
+  { name:'小厨房', cls:'c15', cover:'assets/covers2/15-kitchen.jpg', words:[
+    {img:'assets/q-pot.jpg', w:'pot', seg:'pot', zh:'锅', s:''},
+    {img:'assets/q-pan.jpg', w:'pan', seg:'pan', zh:'平底锅', s:''},
+    {img:'assets/q-plate.jpg', w:'plate', seg:'plate', zh:'盘子', s:''},
+    {img:'assets/q-knife.jpg', w:'knife', seg:'knife', zh:'刀', s:''},
+    {img:'assets/q-glass.jpg', w:'glass', seg:'glass', zh:'玻璃杯', s:''},
+    {img:'assets/q-bottle.jpg', w:'bottle', seg:'bot-tle', zh:'瓶子', s:''},
+    {img:'assets/q-kettle.jpg', w:'kettle', seg:'ket-tle', zh:'水壶', s:''},
+    {img:'assets/q-chopsticks.jpg', w:'chopsticks', seg:'chop-sticks', zh:'筷子', s:''},
+    {img:'assets/q-fridge.jpg', w:'fridge', seg:'fridge', zh:'冰箱', s:''},
+    {img:'assets/q-stove.jpg', w:'stove', seg:'stove', zh:'灶台', s:''},
+    {img:'assets/q-sink.jpg', w:'sink', seg:'sink', zh:'水槽', s:''},
+    {img:'assets/q-apron.jpg', w:'apron', seg:'a-pron', zh:'围裙', s:''}
+  ]},
+  { name:'学校里', cls:'c16', cover:'assets/covers2/16-school.jpg', words:[
+    {img:'assets/c-school.jpg', w:'school', seg:'school', zh:'学校', s:''},
+    {img:'assets/c-teacher.jpg', w:'teacher', seg:'teach-er', zh:'老师', s:''},
+    {img:'assets/c-student.jpg', w:'student', seg:'stu-dent', zh:'学生', s:''},
+    {img:'assets/c-classroom.jpg', w:'classroom', seg:'class-room', zh:'教室', s:''},
+    {img:'assets/c-library.jpg', w:'library', seg:'li-brar-y', zh:'图书馆', s:''},
+    {img:'assets/c-playground.jpg', w:'playground', seg:'play-ground', zh:'操场', s:''},
+    {img:'assets/c-blackboard.jpg', w:'blackboard', seg:'black-board', zh:'黑板', s:''},
+    {img:'assets/c-chalk.jpg', w:'chalk', seg:'chalk', zh:'粉笔', s:''},
+    {img:'assets/c-bell.jpg', w:'bell', seg:'bell', zh:'铃铛', s:''},
+    {img:'assets/c-flag.jpg', w:'flag', seg:'flag', zh:'旗子', s:''},
+    {img:'assets/c-slide.jpg', w:'slide', seg:'slide', zh:'滑梯', s:''},
+    {img:'assets/c-swing.jpg', w:'swing', seg:'swing', zh:'秋千', s:''}
+  ]},
+  { name:'我的城市', cls:'c17', cover:'assets/covers2/17-city.jpg', words:[
+    {img:'assets/u-house.jpg', w:'house', seg:'house', zh:'房子', s:''},
+    {img:'assets/u-building.jpg', w:'building', seg:'build-ing', zh:'大楼', s:''},
+    {img:'assets/u-shop.jpg', w:'shop', seg:'shop', zh:'商店', s:''},
+    {img:'assets/u-supermarket.jpg', w:'supermarket', seg:'su-per-mar-ket', zh:'超市', s:''},
+    {img:'assets/u-park.jpg', w:'park', seg:'park', zh:'公园', s:''},
+    {img:'assets/u-street.jpg', w:'street', seg:'street', zh:'街道', s:''},
+    {img:'assets/u-bridge.jpg', w:'bridge', seg:'bridge', zh:'桥', s:''},
+    {img:'assets/u-hospital.jpg', w:'hospital', seg:'hos-pi-tal', zh:'医院', s:''},
+    {img:'assets/u-bank.jpg', w:'bank', seg:'bank', zh:'银行', s:''},
+    {img:'assets/u-restaurant.jpg', w:'restaurant', seg:'res-tau-rant', zh:'餐厅', s:''},
+    {img:'assets/u-cinema.jpg', w:'cinema', seg:'cin-e-ma', zh:'电影院', s:''},
+    {img:'assets/u-museum.jpg', w:'museum', seg:'mu-se-um', zh:'博物馆', s:''}
+  ]},
+];
+const TOTAL_STARS = LEVELS.length * 3;
+
+/* =========================================================
+   设置与进度
+   ========================================================= */
+const DEFAULT_SET = { count:3, rate:0.85, zh:1, auto:0 };
+let set = Object.assign({}, DEFAULT_SET);
+try{
+  const raw = localStorage.getItem('wcd.set3');
+  if(raw) set = Object.assign(set, JSON.parse(raw));
+}catch(e){}
+
+let WHO = '';
+try{ WHO = localStorage.getItem('wcd.who') || ''; }catch(e){}
+function starsKey(n){ return 'wcd.stars3:' + n; }
+let progress = {};
+function loadProgress(n){
+  progress = {};
+  if(!n) return;
+  try{ progress = JSON.parse(localStorage.getItem(starsKey(n)) || '{}') || {}; }catch(e){ progress = {}; }
+}
+loadProgress(WHO);
+function saveStars(){
+  if(!WHO) return;
+  try{ localStorage.setItem(starsKey(WHO), JSON.stringify(progress)); }catch(e){}
+}
+
+/* =========================================================
+   发音
+   ========================================================= */
+const synth = window.speechSynthesis;
+let vEN = null, vZH = null, seq = 0;
+
+function pickVoices(){
+  if(!synth) return;
+  const vs = synth.getVoices() || [];
+  if(!vs.length) return;
+  vEN = vs.find(v=>/^en[-_]US/i.test(v.lang) && /Google|Samantha|Ava|Allison|Natural|Zira/i.test(v.name))
+     || vs.find(v=>/^en[-_]US/i.test(v.lang))
+     || vs.find(v=>/^en[-_]GB/i.test(v.lang))
+     || vs.find(v=>/^en/i.test(v.lang)) || null;
+  vZH = vs.find(v=>/^zh[-_]CN/i.test(v.lang) && /Ting|Xiaoxiao|Huihui|Yaoyao|Google/i.test(v.name))
+     || vs.find(v=>/^zh/i.test(v.lang)) || null;
+}
+if(synth){ pickVoices(); synth.onvoiceschanged = pickVoices; }
+
+/* ---- 预生成音频（微信 / iOS 里语音合成常被禁，改用音频文件） ---- */
+const AUD = new Audio();
+AUD.setAttribute('playsinline','');
+AUD.preload = 'auto';
+let audSeq = 0;
+const RATE_MAP = {'0.7':0.82, '0.85':1, '1':1.2};
+
+function audioOf(it){
+  const f = String(it.img).split('/').pop().replace(/\.jpg$/, '');
+  return 'assets/audio/' + f + '.m4a';
+}
+
+function playUrl(url, text, done){
+  const my = ++audSeq;
+  let fin = false;
+  const finish = ()=>{ if(fin) return; fin = true; if(done && my === audSeq) done(); };
+  const fallback = ()=>{
+    if(fin) return;
+    if(text && synth){
+      try{
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US'; u.pitch = 1.04;
+        u.rate = Number(set.rate) || 0.85;
+        if(vEN) u.voice = vEN;
+        u.onend = ()=> setTimeout(finish, 120);
+        u.onerror = ()=> setTimeout(finish, 120);
+        synth.cancel(); synth.speak(u);
+        return;
+      }catch(e){}
+    }
+    setTimeout(finish, 160);
+  };
+  try{
+    AUD.onended = null; AUD.onerror = null;
+    AUD.pause();
+    AUD.src = url;
+    AUD.playbackRate = RATE_MAP[String(set.rate)] || 1;
+    AUD.currentTime = 0;
+    const pr = AUD.play();
+    if(pr && pr.catch) pr.catch(fallback);
+    AUD.onended = ()=> setTimeout(finish, 140);
+    AUD.onerror = fallback;
+  }catch(e){ fallback(); return; }
+  setTimeout(()=>{ if(!fin && my === audSeq) finish(); }, 2600);
+}
+
+function stopSpeak(){
+  seq++; audSeq++;
+  try{ AUD.onended = null; AUD.onerror = null; AUD.pause(); }catch(e){}
+  if(synth){ try{ synth.cancel(); }catch(e){} }
+}
+
+function speakSteps(steps, done){
+  if(!synth){ if(done) done(); return; }
+  const my = ++seq;
+  try{ synth.cancel(); }catch(e){}
+  let i = 0;
+  const next = ()=>{
+    if(my !== seq) return;
+    if(i >= steps.length){ if(done) done(); return; }
+    const s = steps[i++];
+    const u = new SpeechSynthesisUtterance(s.t);
+    u.lang = s.lang === 'zh' ? 'zh-CN' : 'en-US';
+    u.rate = s.rate || (Number(set.rate) || 0.85);
+    u.pitch = 1.04;
+    const v = s.lang === 'zh' ? vZH : vEN;
+    if(v) u.voice = v;
+    let moved = false;
+    const go = ()=>{ if(moved) return; moved = true; setTimeout(next, s.gap == null ? 140 : s.gap); };
+    u.onend = go;
+    u.onerror = go;
+    try{ synth.speak(u); }catch(e){ go(); }
+    setTimeout(()=>{ if(!moved) go(); }, 6000);
+  };
+  next();
+}
+function unlockVoice(){
+  if(!synth) return;
+  try{
+    const u = new SpeechSynthesisUtterance(' ');
+    u.volume = 0; u.lang = 'en-US';
+    synth.speak(u);
+    pickVoices();
+  }catch(e){}
+}
+
+/* =========================================================
+   音效（WebAudio 合成，不占体积）
+   ========================================================= */
+let ACX = null;
+function acx(){
+  try{
+    if(!ACX) ACX = new (window.AudioContext || window.webkitAudioContext)();
+    if(ACX.state === 'suspended') ACX.resume();
+  }catch(e){ ACX = null; }
+  return ACX;
+}
+function tone(freq, dur, type, vol, delay, slideTo){
+  const c = acx(); if(!c) return;
+  const t0 = c.currentTime + (delay || 0);
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(freq, t0);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur * 0.9);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol || 0.15, t0 + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t0); o.stop(t0 + dur + 0.03);
+}
+function sfxTick(last){
+  if(last){
+    tone(1046, 0.10, 'triangle', 0.17, 0, 1318);
+    tone(1568, 0.06, 'sine', 0.06, 0);
+  }else{
+    tone(784, 0.09, 'triangle', 0.15, 0, 740);
+    tone(1175, 0.045, 'sine', 0.05, 0);
+  }
+}
+function sfxGo(){
+  tone(659, 0.15, 'triangle', 0.16, 0, 784);
+  tone(988, 0.22, 'triangle', 0.15, 0.085);
+  tone(1319, 0.20, 'sine', 0.07, 0.15);
+}
+['pointerdown','touchstart','keydown'].forEach(ev=>{
+  document.addEventListener(ev, ()=>acx(), {passive:true});
+});
+
+/* =========================================================
+   通用
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.9l6.1-.9z"/></svg>';
+const LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="3"/><path d="M8.5 11V8.2a3.5 3.5 0 017 0V11"/></svg>';
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=> s.classList.toggle('on', s.id === id));
+}
+function starsOf(i){ return progress[LEVELS[i].name] || 0; }
+function unlocked(i){ return i === 0 || starsOf(i-1) > 0; }
+
+/* =========================================================
+   首页地图
+   ========================================================= */
+function renderMap(){
+  const box = $('#map');
+  box.innerHTML = '';
+  let total = 0;
+  LEVELS.forEach((lv,i)=>{
+    const s = starsOf(i); total += s;
+    const open = unlocked(i);
+    const btn = document.createElement('button');
+    btn.className = 'lv ' + (levelClass[i] || '') + (open ? '' : ' lock');
+    btn.disabled = !open;
+
+    const folder = document.createElement('div');
+    folder.className = 'folder';
+
+    const back = document.createElement('div');
+    back.className = 'back';
+    folder.appendChild(back);
+
+    const papers = document.createElement('div');
+    papers.className = 'papers';
+    lv.words.slice(0,4).forEach((w,k)=>{
+      const it = document.createElement('i');
+      it.className = 'p' + k;
+      const im = document.createElement('img');
+      im.src = w.img; im.alt = '';
+      im.loading = 'eager';
+      it.appendChild(im);
+      papers.appendChild(it);
+    });
+    folder.appendChild(papers);
+
+    const tab = document.createElement('span');
+    tab.className = 'tab';
+    folder.appendChild(tab);
+
+    const front = document.createElement('div');
+    front.className = 'front';
+
+    const nm = document.createElement('b');
+    nm.className = 'nm s16';
+    nm.textContent = lv.name;
+    front.appendChild(nm);
+
+    const mt = document.createElement('span');
+    mt.className = 'mt';
+    mt.textContent = lv.words.length + ' 个词';
+    front.appendChild(mt);
+
+    const marks = document.createElement('div');
+    marks.className = 'stars';
+    for(let k=0;k<3;k++){
+      const sp = document.createElement('span');
+      sp.className = (open && k < s) ? 'on' : 'off';
+      sp.innerHTML = STAR;
+      marks.appendChild(sp);
+    }
+    front.appendChild(marks);
+
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    const bi = document.createElement('img');
+    bi.src = lv.words[0].img; bi.alt = '';
+    badge.appendChild(bi);
+    front.appendChild(badge);
+
+    folder.appendChild(front);
+
+    if(!open){
+      const mk = document.createElement('span');
+      mk.className = 'lockmark';
+      mk.innerHTML = LOCK;
+      folder.appendChild(mk);
+    }
+
+    btn.appendChild(folder);
+    btn.onclick = ()=> enterLevel(i);
+    box.appendChild(btn);
+  });
+  $('#starTotal').textContent = total;
+  const allWords = LEVELS.reduce((a, l) => a + l.words.length, 0);
+  $('#wordTotal').textContent = allWords;
+  $('#levelTotal').textContent = LEVELS.length;
+  const now = new Date();
+  $('#hiDate').textContent = (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 周' + '日一二三四五六'[now.getDay()];
+}
+
+/* =========================================================
+   闯关
+   ========================================================= */
+const cur = { li:0, i:0, hinted:false, correct:0, revealed:false, timer:null };
+
+function autoOn(){ return Number(set.auto) === 1; }
+function syncSw(){ const b = $('#autoSw'); if(b) b.setAttribute('aria-checked', autoOn() ? 'true' : 'false'); }
+function setAuto(v){
+  set.auto = v ? 1 : 0;
+  try{ localStorage.setItem('wcd.set3', JSON.stringify(set)); }catch(e){}
+  syncSw(); syncSegs();
+  if(!autoOn()) clearTimer();
+}
+
+function clearTimer(){ if(cur.timer){ clearTimeout(cur.timer); cur.timer = null; } }
+function later(fn, ms){ cur.timer = setTimeout(fn, ms); }
+
+function wordOf(){ return LEVELS[cur.li].words[cur.i]; }
+
+const levelClass = ['c1','c2','c3','c4','c5','c6','c7','c8','c9','c10','c11','c12','c13','c14','c15','c16','c17'];
+
+const CVTITLE = ['水果园','动物园','大马路','我的家','小书包','玩具箱','食物','小衣柜','我的身体','蔬菜园','农场里','海洋馆','花园里','家人们','小厨房','学校里','我的城市'];
+
+const COVER = [
+  'assets/covers2/1-fruit.jpg',
+  'assets/covers2/2-zoo.jpg',
+  'assets/covers2/3-road.jpg',
+  'assets/covers2/4-home.jpg',
+  'assets/covers2/5-bag.jpg',
+  'assets/covers2/6-toy.jpg',
+  'assets/covers2/7-food.jpg',
+  'assets/covers2/8-wear.jpg',
+  'assets/covers2/9-body.jpg',
+  'assets/covers2/10-veg.jpg',
+  'assets/covers2/11-farm.jpg',
+  'assets/covers2/12-sea.jpg',
+  'assets/covers2/13-garden.jpg',
+  'assets/covers2/14-people.jpg',
+  'assets/covers2/15-kitchen.jpg',
+  'assets/covers2/16-school.jpg',
+  'assets/covers2/17-city.jpg'
+];
+
+/* 标题沿物体轮廓排字：每关一条二次贝塞尔（百分比坐标），字距固定 */
+const CTPATH = [
+  [10, 44, 44, 22, 78, 38],
+  [12, 34, 46, 13, 80, 30],
+  [12, 34, 45, 21, 78, 27],
+  [10, 34, 44, 20, 78, 34],
+  [12, 38, 46, 20, 80, 36],
+  [12, 34, 46, 18, 80, 32],
+  [18, 42, 48, 22, 80, 38],
+  [12, 35, 46, 20, 82, 31],
+  [10, 33, 46, 15, 86, 27],
+  [16, 64, 30, 26, 60, 14],
+  [8, 44, 46, 22, 84, 42],
+  [6, 42, 46, 18, 86, 32],
+  [8, 42, 46, 20, 84, 32],
+  [8, 38, 46, 15, 84, 31],
+  [10, 26, 48, 7, 86, 23],
+  [8, 34, 46, 13, 84, 29],
+  [6, 24, 48, 5, 86, 19]
+];
+function curveTitle(el, txt, path){
+  el.textContent = '';
+  const chars = [...txt];
+  const n = chars.length;
+  if(!n || !path) return;
+  const W = el.clientWidth || 326, H = el.clientHeight || 434;
+  const N = 260, pts = [], acc = [0];
+  for(let k = 0; k <= N; k++){
+    const t = k / N, mt = 1 - t;
+    pts.push([
+      (mt * mt * path[0] + 2 * mt * t * path[2] + t * t * path[4]) / 100 * W,
+      (mt * mt * path[1] + 2 * mt * t * path[3] + t * t * path[5]) / 100 * H
+    ]);
+    if(k){ acc.push(acc[k - 1] + Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1])); }
+  }
+  const total = acc[N];
+  const at = (d) => {
+    d = Math.max(0, Math.min(total, d));
+    let k = 1;
+    while(k < N && acc[k] < d) k++;
+    const f = (d - acc[k - 1]) / ((acc[k] - acc[k - 1]) || 1);
+    return [pts[k - 1][0] + (pts[k][0] - pts[k - 1][0]) * f,
+            pts[k - 1][1] + (pts[k][1] - pts[k - 1][1]) * f];
+  };
+  const gap = 82;
+  const need = (n - 1) * gap;
+  const startD = need < total ? (total - need) / 2 : total / 2;
+  for(let i = 0; i < n; i++){
+    const d = n === 1 ? total / 2 : startD + need * i / (n - 1);
+    const p = at(d), pa = at(d + 1.5), pb = at(d - 1.5);
+    const deg = Math.atan2(pa[1] - pb[1], pa[0] - pb[0]) * 180 / Math.PI;
+    const it = document.createElement('i');
+    it.textContent = chars[i];
+    it.style.left = (p[0] / W * 100).toFixed(2) + '%';
+    it.style.top = (p[1] / H * 100).toFixed(2) + '%';
+    it.style.transform = 'translate(-50%,-50%) rotate(' + deg.toFixed(1) + 'deg) scale(1.3)';
+    el.appendChild(it);
+  }
+}
+
+function enterLevel(li){
+  unlockVoice();
+  cur.li = li;
+  $('#iTitle').textContent = LEVELS[li].name;
+  $('#iSub').textContent = LEVELS[li].words.length + ' 个词';
+  $('#cvrImg').src = COVER[li];
+  const ct = $('#cvrT');
+  ct.className = 'ct p' + (li + 1);
+  curveTitle(ct, CVTITLE[li] || '', CTPATH[li]);
+  ct.style.display = CVTITLE[li] ? 'block' : 'none';
+  show('intro');
+}
+
+function startLevel(){
+  cur.i = 0; cur.correct = 0;
+  $('#pTitle').textContent = LEVELS[cur.li].name;
+  show('play');
+  renderCard();
+}
+
+function renderCard(){
+  clearTimer();
+  stopSpeak();
+  cur.revealed = false; cur.hinted = false;
+
+  const lv = LEVELS[cur.li];
+  const it = wordOf();
+
+  const pic = $('#pic');
+  pic.innerHTML = '';
+  const img = document.createElement('img');
+  img.src = it.img; img.alt = it.zh;
+  pic.appendChild(img);
+
+  $('#aSeg').textContent = it.seg;
+  $('#aWord').textContent = it.w;
+  $('#aZh').textContent = it.zh;
+  $('#answer').classList.remove('show');
+  $('#count').classList.remove('hide');
+  $('#countNum').textContent = set.count;
+
+  $('#pSub').textContent = (cur.i+1) + ' / ' + lv.words.length + (autoOn() ? ' · 连播' : '');
+  $('#barFill').style.width = ((cur.i+1)/lv.words.length*100).toFixed(1) + '%';
+
+  $('#mainTxt').textContent = '揭晓';
+  $('#ghostBtn').textContent = '再听一遍';
+
+  const nx = lv.words[(cur.i+1) % lv.words.length];
+  if(nx){ const p = new Image(); p.src = nx.img; }
+
+  playUrl('assets/audio/question.m4a', "What's this?", ()=> startCountdown());
+}
+
+function startCountdown(){
+  if(cur.revealed) return;
+  let n = Number(set.count) || 3;
+  $('#countNum').textContent = n;
+  sfxTick(false);
+  const tick = ()=>{
+    if(cur.revealed) return;
+    n--;
+    if(n > 0){ $('#countNum').textContent = n; sfxTick(n === 1); later(tick, 1000); }
+    else { sfxGo(); doReveal(); }
+  };
+  later(tick, 1000);
+}
+
+function doReveal(){
+  if(cur.revealed) return;
+  cur.revealed = true;
+  clearTimer();
+  $('#count').classList.add('hide');
+  $('#answer').classList.add('show');
+  $('#mainTxt').textContent = autoOn() ? '下一个' : '说对了';
+  $('#ghostBtn').textContent = '再听一遍';
+  const it = wordOf();
+  const idx = cur.i;
+  playUrl(audioOf(it), it.w, ()=>{ autoStep(idx); });
+}
+
+/* 连播：读完停一下自动下一张；弹层打开时先等，关掉再走 */
+function autoStep(idx){
+  if(!autoOn() || cur.i !== idx || !cur.revealed) return;
+  if(!$('#play').classList.contains('on')) return;
+  if($('#sheet').classList.contains('on') || $('#done').classList.contains('on')){
+    later(()=>autoStep(idx), 600); return;
+  }
+  later(()=>{
+    if(!autoOn() || cur.i !== idx || !cur.revealed) return;
+    nextCard();
+  }, 1100);
+}
+
+function nextCard(){
+  clearTimer();
+  if(!cur.hinted) cur.correct++;
+  const lv = LEVELS[cur.li];
+  if(cur.i + 1 >= lv.words.length){ finishLevel(); return; }
+  cur.i++;
+  renderCard();
+}
+
+function finishLevel(){
+  clearTimer();
+  stopSpeak();
+  const lv = LEVELS[cur.li];
+  const total = lv.words.length;
+  const right = cur.correct;
+  let stars = 1;
+  if(right >= total) stars = 3;
+  else if(right >= Math.ceil(total * 0.75)) stars = 2;
+
+  if(stars > starsOf(cur.li)){
+    progress[lv.name] = stars;
+    saveStars();
+  }
+
+  $('#doneNum').textContent = right;
+  $('#doneLabel').textContent = '共 ' + total + ' 个词';
+  const box = $('#doneStars');
+  box.innerHTML = '';
+  for(let k=0;k<3;k++){
+    const sp = document.createElement('span');
+    sp.className = k < stars ? 'on' : 'off';
+    sp.innerHTML = STAR;
+    box.appendChild(sp);
+  }
+  const last = cur.li === LEVELS.length - 1;
+  $('#nextTxt').textContent = last ? '回到地图' : '下一关';
+  $('#mask').classList.add('on');
+  $('#done').classList.add('on');
+  renderMap();
+}
+
+/* =========================================================
+   事件
+   ========================================================= */
+$('#introBack').onclick = ()=>{ renderMap(); show('home'); };
+$('#cvrStart').onclick = startLevel;
+$('#autoSw').onclick = ()=>{ acx(); setAuto(!autoOn()); };
+$('#backBtn').onclick = ()=>{
+  clearTimer(); stopSpeak();
+  renderMap();
+  show('home');
+};
+$('#mainBtn').onclick = ()=>{
+  if(!cur.revealed){ clearTimer(); doReveal(); return; }
+  nextCard();
+};
+$('#ghostBtn').onclick = ()=>{
+  if(!cur.revealed){
+    stopSpeak();
+    playUrl('assets/audio/question.m4a', "What's this?");
+    return;
+  }
+  cur.hinted = true;
+  clearTimer();
+  const it = wordOf();
+  playUrl(audioOf(it), it.w);
+};
+$('#card').addEventListener('click', ()=>{
+  if(!cur.revealed){ clearTimer(); doReveal(); }
+});
+
+$('#againBtn').onclick = ()=>{
+  $('#done').classList.remove('on');
+  $('#mask').classList.remove('on');
+  cur.i = 0; cur.correct = 0;
+  renderCard();
+};
+$('#nextBtn').onclick = ()=>{
+  $('#done').classList.remove('on');
+  $('#mask').classList.remove('on');
+  if(cur.li === LEVELS.length - 1){
+    renderMap();
+    show('home');
+    return;
+  }
+  enterLevel(cur.li + 1);
+};
+
+(function(){
+  let sx = 0, sy = 0, tracking = false;
+  const card = $('#card');
+  card.addEventListener('touchstart', e=>{
+    if(e.touches.length !== 1) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+  }, {passive:true});
+  card.addEventListener('touchend', e=>{
+    if(!tracking) return;
+    tracking = false;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.8 && dx < 0){
+      if(cur.revealed){ if(!cur.hinted) cur.correct++; nextCard(); }
+      else { clearTimer(); doReveal(); }
+    }
+  }, {passive:true});
+})();
+
+document.addEventListener('keydown', e=>{
+  if(!$('#play').classList.contains('on')) return;
+  if(e.code === 'Space' || e.code === 'Enter'){ e.preventDefault(); $('#mainBtn').click(); }
+  if(e.code === 'ArrowRight' && cur.revealed){ if(!cur.hinted) cur.correct++; nextCard(); }
+});
+
+/* =========================================================
+   设置
+   ========================================================= */
+const sheet = $('#sheet');
+function syncSegs(){
+  syncSw();
+  document.querySelectorAll('.seg').forEach(seg=>{
+    [...seg.children].forEach(b=>{
+      b.setAttribute('aria-pressed', String(set[seg.dataset.key]) === b.dataset.v ? 'true' : 'false');
+    });
+  });
+}
+function openSheet(){ syncSegs(); sheet.classList.add('on'); if(!$('#done').classList.contains('on')) $('#mask').classList.add('on'); }
+function closeSheet(){ sheet.classList.remove('on'); if(!$('#done').classList.contains('on')) $('#mask').classList.remove('on'); }
+$('#setBtn').onclick = openSheet;
+$('#sheetDone').onclick = closeSheet;
+$('#tryBtn').onclick = ()=>{ playUrl('assets/audio/f-apple.m4a', 'apple'); };
+
+/* ---- 加到主屏幕说明 ---- */
+const HINT_KEY = 'wcd.hint1';
+const hint = $('#hint');
+function openHint(){ hint.classList.add('on'); }
+function closeHint(remember){
+  hint.classList.remove('on');
+  if(remember){ try{ localStorage.setItem(HINT_KEY, '1'); }catch(e){} }
+}
+$('#hintOk').onclick = ()=> closeHint(true);
+$('#hintBtn').onclick = ()=>{ closeSheet(); openHint(); };
+/* ---- 玩家名字：换名字＝换一份自己的星星 ---- */
+const whoBox = $('#who');
+const whoIn = $('#whoIn');
+function openWho(){ whoIn.value = WHO || ''; whoBox.classList.add('on'); setTimeout(()=>{ try{ whoIn.focus(); }catch(e){} }, 120); }
+function closeWho(){ whoBox.classList.remove('on'); }
+function hintSeen(){ try{ return !!localStorage.getItem(HINT_KEY); }catch(e){ return false; } }
+function isStandalone(){
+  return window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+}
+function submitWho(){
+  const v = String(whoIn.value || '').replace(/\s+/g, '').slice(0, 8) || '小朋友';
+  const changed = v !== WHO;
+  WHO = v;
+  try{ localStorage.setItem('wcd.who', v); }catch(e){}
+  if(changed) loadProgress(v);
+  $('#whoName').textContent = v;
+  closeWho();
+  renderMap();
+  if(!hintSeen() && !isStandalone()) setTimeout(openHint, 420);
+}
+$('#whoBtn').onclick = openWho;
+$('#whoOk').onclick = submitWho;
+whoIn.addEventListener('keydown', e=>{ if(e.key === 'Enter') submitWho(); });
+
+(function(){
+  $('#whoName').textContent = WHO || '小朋友';
+  if(!WHO){ setTimeout(openWho, 520); return; }
+  if(!hintSeen() && !isStandalone()) setTimeout(openHint, 1000);
+})();
+$('#mask').onclick = ()=>{ if(sheet.classList.contains('on')) closeSheet(); };
+sheet.addEventListener('click', e=>{
+  const b = e.target.closest('button[data-v]');
+  if(!b) return;
+  const key = b.parentElement.dataset.key;
+  set[key] = Number(b.dataset.v);
+  if(key === 'auto' && !autoOn()) clearTimer();
+  try{ localStorage.setItem('wcd.set3', JSON.stringify(set)); }catch(err){}
+  syncSegs();
+});
+
+/* =========================================================
+   启动
+   ========================================================= */
+renderMap();
+syncSegs();
+</script>
+</body>
+</html>
